@@ -15,3 +15,7 @@
 # Hashed build assets never change under the same name — let browsers keep them for a year.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Speech files: named by a hash of the text, but re-rendering with a new voice keeps the name, so cache for a week, not forever.
+/audio/*
+  Cache-Control: public, max-age=604800

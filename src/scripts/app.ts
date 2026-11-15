@@ -98,6 +98,30 @@ function speak(text: string, lang = "en-US") {
   toast("Playing…");
 }
 
+// One shared element: a new tap replaces whatever is playing.
+let player: HTMLAudioElement | undefined;
+
+/** Play the pre-rendered file when there is one (reliable on iOS, same voice everywhere); otherwise synthesize. */
+function listen(text: string, lang: string | undefined, src: string | undefined) {
+  if (!src) return speak(text, lang);
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  player ??= new Audio();
+  player.src = src;
+  player
+    .play()
+    .then(() => {
+      log(`audio ${src}`);
+      toast("Playing…");
+    })
+    .catch((err: DOMException) => {
+      // AbortError = a newer tap replaced this one; nothing to do.
+      if (err.name === "AbortError") return;
+      // Missing file (not generated yet) or blocked playback: fall back to the speech engine.
+      log(`audio failed ${err.name} → speechSynthesis`);
+      speak(text, lang);
+    });
+}
+
 function paintFavs() {
   const favs = getFavs();
   document.querySelectorAll<HTMLButtonElement>("[data-fav]").forEach((btn) => {
@@ -126,7 +150,7 @@ document.addEventListener("click", (e) => {
   const target = e.target as Element;
   let el: HTMLElement | null;
   if ((el = target.closest<HTMLElement>("[data-speak]"))) {
-    speak(el.dataset.speak!, el.dataset.speakLang);
+    listen(el.dataset.speak!, el.dataset.speakLang, el.dataset.audio);
   } else if ((el = target.closest<HTMLElement>("[data-fav]"))) {
     toggleFav(Number(el.dataset.fav));
   } else if (target.closest("[data-back]")) {

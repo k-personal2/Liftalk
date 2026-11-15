@@ -8,6 +8,7 @@ import Swatch from "../../components/Swatch.astro";
 import { PHRASES, type Phrase } from "../../data/phrases";
 import { categoryUrl, getCategory, glossaryUrl, phrasesIn, phraseUrl, termsIn, zhRuby } from "../../lib/phrases";
 import { breadcrumbs } from "../../lib/seo";
+import { audioPath } from "../../lib/audio";
 
 export const getStaticPaths = (() =>
   PHRASES.map((p) => ({ params: { id: String(p.id) }, props: { phrase: p } }))) satisfies GetStaticPaths;
@@ -32,7 +33,7 @@ const ruby = zhRuby(p);
   <h1 class="detail__en" lang="en">{p.en}</h1>
   <p class="detail__ja">{p.ja}</p>
   <div class="actions">
-    <button class="btn-primary" type="button" data-speak={p.en}><Icon id="i-speak" /> Listen</button>
+    <button class="btn-primary" type="button" data-speak={p.en} data-audio={audioPath(p.en)}><Icon id="i-speak" /> Listen</button>
     <button class="btn-fav" type="button" data-fav={p.id} aria-pressed="false" aria-label={`Save: ${p.en}`}>☆</button>
   </div>
   <section class="note" aria-labelledby="when">

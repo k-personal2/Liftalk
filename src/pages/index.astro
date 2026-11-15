@@ -8,6 +8,7 @@ import { GLOSSARY } from "../data/glossary";
 import Icon from "../components/Icon.astro";
 import { FEATURED, phraseUrl, searchUrl } from "../lib/phrases";
 import { websiteJsonLd } from "../lib/seo";
+import { audioPath } from "../lib/audio";
 
 // First-view demo: one lift-chat phrase the visitor can hear with a single tap (not in FEATURED, so no repeat below).
 const hero = PHRASES.find((p) => p.id === 16)!;
@@ -29,7 +30,7 @@ const hero = PHRASES.find((p) => p.id === 16)!;
     <p class="hero__label">たとえば、リフトでこう聞く</p>
     <p class="hero__en" lang="en">{hero.en}</p>
     <p class="hero__ja">{hero.ja}</p>
-    <button class="btn-primary hero__listen" type="button" data-speak={hero.en}><Icon id="i-speak" /> Listen</button>
+    <button class="btn-primary hero__listen" type="button" data-speak={hero.en} data-audio={audioPath(hero.en)}><Icon id="i-speak" /> Listen</button>
     <a class="hero__more" href={phraseUrl(hero)}>使い方を見る →</a>
   </section>
   <SearchBar />
