@@ -98,7 +98,7 @@ function speak(text: string, lang = "en-US") {
   toast("Playing…");
 }
 
-function paintFavs() {
+export function paintFavs() {
   const favs = getFavs();
   document.querySelectorAll<HTMLButtonElement>("[data-fav]").forEach((btn) => {
     const on = favs.includes(Number(btn.dataset.fav));

@@ -19,7 +19,7 @@ const list = phrasesIn(c.id);
   jsonLd={[breadcrumbs([{ name: c.ja, path: categoryUrl(c) }])]}
 >
   <BackButton />
-  <header class="banner" style={`background:${c.color};color:${c.ink === "dark" ? "#0E0E0E" : "#FFFFFF"}`}>
+  <header class="banner">
     <h1 class="banner__title">
       <span class="banner__name" lang="en">{c.name}</span>
       <span class="banner__ja">{c.ja}</span>
@@ -32,7 +32,7 @@ const list = phrasesIn(c.id);
           <a class="row__link row__en" href={phraseUrl(p)} lang="en">{p.en}</a>
           <span class="row__ja">{p.ja}</span>
         </span>
-        <SpeakButton text={p.en} />
+        <SpeakButton text={p.en} size="lg" />
       </li>
     ))}
   </ul>

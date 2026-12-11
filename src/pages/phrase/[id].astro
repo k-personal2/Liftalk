@@ -4,7 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import BackButton from "../../components/BackButton.astro";
 import Icon from "../../components/Icon.astro";
 import SpeakButton from "../../components/SpeakButton.astro";
-import Swatch from "../../components/Swatch.astro";
+import Piste from "../../components/Piste.astro";
 import { PHRASES, type Phrase } from "../../data/phrases";
 import { categoryUrl, getCategory, glossaryUrl, phrasesIn, phraseUrl, termsIn, zhRuby } from "../../lib/phrases";
 import { breadcrumbs } from "../../lib/seo";
@@ -26,8 +26,8 @@ const ruby = zhRuby(p);
 >
   <BackButton />
   <div class="pill-row">
-    <a class="pill" href={categoryUrl(c)} lang="en"><Swatch color={c.color} />{c.name}</a>
-    <span class="pill pill--plain" lang="en">{p.level}</span>
+    <a class="pill" href={categoryUrl(c)} lang="en">{c.name}</a>
+    <Piste level={p.level} />
   </div>
   <h1 class="detail__en" lang="en">{p.en}</h1>
   <p class="detail__ja">{p.ja}</p>
@@ -36,7 +36,7 @@ const ruby = zhRuby(p);
     <button class="btn-fav" type="button" data-fav={p.id} aria-pressed="false" aria-label={`Save: ${p.en}`}>☆</button>
   </div>
   <section class="note" aria-labelledby="when">
-    <h2 class="note__label" id="when">When to use</h2>
+    <h2 class="note__label" id="when">使うとき</h2>
     <p class="note__body">{p.note}</p>
   </section>
   {/* Opt-in: hidden by default so English learners aren't distracted; app.ts remembers the choice across pages. */}

@@ -3,69 +3,134 @@ import Layout from "../layouts/Layout.astro";
 import SearchBar from "../components/SearchBar.astro";
 import PhraseCard from "../components/PhraseCard.astro";
 import CategoryTile from "../components/CategoryTile.astro";
-import { CATEGORIES, PHRASES, QUICK_CHIPS } from "../data/phrases";
-import { GLOSSARY } from "../data/glossary";
+import Piste from "../components/Piste.astro";
 import Icon from "../components/Icon.astro";
-import { FEATURED, phraseUrl, searchUrl } from "../lib/phrases";
+import { CATEGORIES, QUICK_CHIPS } from "../data/phrases";
+import { GLOSSARY } from "../data/glossary";
+import { getCategory, phraseUrl, searchUrl, todayInfo } from "../lib/phrases";
 import { websiteJsonLd } from "../lib/seo";
 
-// First-view demo: one lift-chat phrase the visitor can hear with a single tap (not in FEATURED, so no repeat below).
-const hero = PHRASES.find((p) => p.id === 16)!;
+// Build-day values; the script below swaps in the visitor's date (one phrase per day, same for everyone).
+const t = todayInfo();
+const p = t.phrase;
+const c = getCategory(p.cat);
 ---
-<Layout jsonLd={[websiteJsonLd]}>
-  <div class="eyebrow">
-    <span class="eyebrow__dot"></span>
-    <span class="eyebrow__label"><span class="eyebrow__name">Liftalk</span><span class="eyebrow__sub">Snow English</span></span>
+<Layout jsonLd={[websiteJsonLd]} bare>
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div class="eyebrow">
+        <img class="eyebrow__mark" src="/favicon.svg" alt="" width="26" height="26" />
+        <span class="eyebrow__label"><span class="eyebrow__name">Liftalk</span><span class="eyebrow__sub">Snow English</span></span>
+      </div>
+      <h1 class="h1">
+        <span lang="en">What do you want to say?</span>
+        <span class="h1__ja">スキー・スノボで使える英会話フレーズ集</span>
+      </h1>
+      <p class="lede">
+        海外の友達とリフトに乗ったとき、<br />言いたいのに出てこない一言、あるよね。<br />
+        <strong>だから、リフトークで知っておこう。</strong>
+      </p>
+      <SearchBar />
+      <ul class="chips" aria-label="検索の例">
+        {QUICK_CHIPS.map((q) => <li><a class="chip" href={searchUrl(q)}>{q}</a></li>)}
+      </ul>
+    </div>
+    <svg class="hero__ridge" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="snow" d="M0 78 L110 58 L200 70 L320 26 L410 52 L520 8 L610 48 L700 34 L820 74 L930 40 L1040 62 L1150 18 L1260 56 L1350 44 L1440 66 L1440 121 L0 121Z" />
+      <path class="shade" d="M320 26 L352 44 L380 39 L410 52 M520 8 L548 34 L576 30 L610 48 M1150 18 L1180 38 L1210 34 L1260 56" />
+    </svg>
+  </section>
+
+  <div class="wrap after-hero">
+    <section class="ticket-wrap" aria-labelledby="today-label">
+      <article class="ticket" id="ticket" data-index={t.index}>
+        <div class="ticket__stub">
+          <h2 class="ticket__label" id="today-label">今日のひとこと</h2>
+          <time class="ticket__date" datetime={t.iso}>{t.date}</time>
+          <span class="ticket__day" lang="en">{t.day}</span>
+        </div>
+        <div class="ticket__body">
+          <p class="ticket__en" lang="en"><a class="ticket__link" href={phraseUrl(p)}>{p.en}</a></p>
+          <p class="ticket__ja">{p.ja}</p>
+          <div class="ticket__foot">
+            <div class="meta">
+              <Piste level={p.level} />
+              <span class="meta__cat" lang="en">{c.name}</span>
+            </div>
+            <div class="ticket__actions">
+              <button class="btn-listen-sm" type="button" data-speak={p.en}><Icon id="i-speak" /> Listen</button>
+              <button class="favbtn" type="button" data-fav={p.id} aria-pressed="false" aria-label={`Save: ${p.en}`}>☆</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="more">
+      <div class="section-head"><h2 class="h2" id="more">More for today</h2></div>
+      <div class="grid" id="moreGrid">
+        {t.more.map((m) => <PhraseCard phrase={m} />)}
+      </div>
+    </section>
+
+    <section class="explore" aria-labelledby="explore">
+      <h2 class="h2" id="explore">Explore</h2>
+      <p class="sub">シーンから探す</p>
+      <div class="grid grid--cat">
+        {CATEGORIES.map((cat) => <CategoryTile category={cat} />)}
+      </div>
+    </section>
+
+    <section class="explore" aria-labelledby="glossary">
+      <h2 class="h2" id="glossary">Glossary</h2>
+      <p class="sub">スラング・専門用語の意味</p>
+      <div class="grid grid--cat">
+        <a class="cattile" href="/glossary/">
+          <span class="cattile__icon"><Icon id="i-study" /></span>
+          <span class="cattile__text">
+            <span class="cattile__name" lang="en">Slang & Terms</span>
+            <span class="cattile__sub">用語集・{GLOSSARY.length} words</span>
+          </span>
+        </a>
+      </div>
+    </section>
   </div>
-  <h1 class="h1">
-    <span lang="en">What do you want to say?</span>
-    <span class="h1__ja">スキー・スノボで使える英会話フレーズ集</span>
-  </h1>
-  <p class="lede">
-    海外の友達とリフトに乗ったとき、<br />言いたいのに出てこない一言、あるよね。<br />
-    <strong>だから、リフトークで知っておこう。</strong>
-  </p>
-  <section class="hero" aria-label="フレーズを聴いてみる">
-    <p class="hero__label">たとえば、リフトでこう聞く</p>
-    <p class="hero__en" lang="en">{hero.en}</p>
-    <p class="hero__ja">{hero.ja}</p>
-    <button class="btn-primary hero__listen" type="button" data-speak={hero.en}><Icon id="i-speak" /> Listen</button>
-    <a class="hero__more" href={phraseUrl(hero)}>使い方を見る →</a>
-  </section>
-  <SearchBar />
-  <ul class="chips" aria-label="検索の例">
-    {QUICK_CHIPS.map((c) => <li><a class="chip" href={searchUrl(c)}>{c}</a></li>)}
-  </ul>
-
-  <section aria-labelledby="today">
-    <div class="section-head">
-      <h2 class="h2" id="today">Featured phrases</h2>
-      <span class="section-head__note">ピックアップ6フレーズ</span>
-    </div>
-    <div class="grid">
-      {FEATURED.map((p) => <PhraseCard phrase={p} />)}
-    </div>
-  </section>
-
-  <section class="explore" aria-labelledby="explore">
-    <h2 class="h2" id="explore">Explore</h2>
-    <p class="sub">シーンから探す</p>
-    <div class="grid grid--cat">
-      {CATEGORIES.map((c) => <CategoryTile category={c} />)}
-    </div>
-  </section>
-
-  <section class="explore" aria-labelledby="glossary">
-    <h2 class="h2" id="glossary">Glossary</h2>
-    <p class="sub">スラング・専門用語の意味</p>
-    <div class="grid grid--cat">
-      <a class="cattile" href="/glossary/">
-        <span class="cattile__icon" data-ink="dark" style="background:var(--yellow)"><Icon id="i-study" /></span>
-        <span class="cattile__text">
-          <span class="cattile__name" lang="en">Slang & Terms</span>
-          <span class="cattile__sub">用語集 · {GLOSSARY.length} words</span>
-        </span>
-      </a>
-    </div>
-  </section>
 </Layout>
+
+<script>
+  import { getCategory, levelOf, phraseUrl, todayInfo } from "../lib/phrases";
+  import type { Phrase } from "../data/phrases";
+  import { paintFavs } from "../scripts/app";
+
+  // The page was built on another day: refill the ticket and "More for today" for the visitor's date.
+  const ticket = document.getElementById("ticket")!;
+  const t = todayInfo();
+
+  function fill(root: Element, p: Phrase) {
+    const link = root.querySelector<HTMLAnchorElement>(".ticket__link, .card__link")!;
+    link.href = phraseUrl(p);
+    link.textContent = p.en;
+    root.querySelector(".ticket__ja, .card__ja")!.textContent = p.ja;
+    const l = levelOf(p.level);
+    const piste = root.querySelector("[data-piste]")!;
+    piste.className = `piste piste--${l.cls}`;
+    piste.textContent = l.ja;
+    root.querySelector(".meta__cat")!.textContent = getCategory(p.cat).name;
+    root.querySelector<HTMLElement>("[data-speak]")?.setAttribute("data-speak", p.en);
+    const fav = root.querySelector<HTMLElement>("[data-fav]")!;
+    fav.dataset.fav = String(p.id);
+    fav.setAttribute("aria-label", `Save: ${p.en}`);
+    if (root instanceof HTMLElement && root.dataset.id) root.dataset.id = String(p.id);
+  }
+
+  if (Number(ticket.dataset.index) !== t.index) {
+    ticket.dataset.index = String(t.index);
+    const time = ticket.querySelector("time")!;
+    time.dateTime = t.iso;
+    time.textContent = t.date;
+    ticket.querySelector(".ticket__day")!.textContent = t.day;
+    fill(ticket, t.phrase);
+    document.querySelectorAll("#moreGrid .card").forEach((el, i) => fill(el, t.more[i]));
+    paintFavs();
+  }
+</script>

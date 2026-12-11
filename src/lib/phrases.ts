@@ -53,6 +53,31 @@ export function zhRuby(p: Pick<Phrase, "id" | "zh" | "pinyin">): { text: string;
   return tokens;
 }
 
-/** First N phrases form the Study deck and the home page's Featured list. */
+/** First N phrases form the Study deck. */
 export const STUDY_POOL = PHRASES.slice(0, 12);
-export const FEATURED = PHRASES.slice(0, 6);
+
+/** Level shown like a piste sign: shape + colour + word (never colour alone). */
+export const LEVELS: Record<string, { cls: "green" | "red" | "black"; ja: string }> = {
+  Beginner: { cls: "green", ja: "初級" },
+  Intermediate: { cls: "red", ja: "中級" },
+  Advanced: { cls: "black", ja: "上級" },
+};
+export const levelOf = (level: string) => LEVELS[level] ?? LEVELS.Beginner;
+
+/** Today's phrase: one per calendar day (visitor's local date), the same for everyone on that date,
+ *  plus the next few phrases for "More for today". */
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+export const MORE_TODAY = 6;
+export function todayInfo(d = new Date()) {
+  const y = d.getFullYear(), m = d.getMonth() + 1, dd = d.getDate();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const index = Math.floor(Date.UTC(y, m - 1, dd) / 86400000) % PHRASES.length;
+  return {
+    index,
+    phrase: PHRASES[index],
+    more: Array.from({ length: MORE_TODAY }, (_, k) => PHRASES[(index + k + 1) % PHRASES.length]),
+    date: `${m}.${pad(dd)}`,
+    day: DAYS[d.getDay()],
+    iso: `${y}-${pad(m)}-${pad(dd)}`,
+  };
+}

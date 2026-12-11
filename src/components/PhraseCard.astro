@@ -1,6 +1,6 @@
 ---
 import SpeakButton from "./SpeakButton.astro";
-import Swatch from "./Swatch.astro";
+import Piste from "./Piste.astro";
 import type { Phrase } from "../data/phrases";
 import { getCategory, phraseUrl } from "../lib/phrases";
 
@@ -25,7 +25,7 @@ const c = getCategory(p.cat);
   </div>
   <p class="card__ja">{p.ja}</p>
   <div class="meta">
-    <span class="meta__cat"><Swatch color={c.color} />{c.name}</span>
-    <span class="meta__level">{p.level}</span>
+    <Piste level={p.level} />
+    <span class="meta__cat" lang="en">{c.name}</span>
   </div>
 </article>

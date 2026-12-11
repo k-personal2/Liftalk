@@ -1,0 +1,10 @@
+---
+/* Level as a piste sign: shape + colour + word, so it never relies on colour alone. */
+import { levelOf } from "../lib/phrases";
+
+interface Props {
+  level: string;
+}
+const l = levelOf(Astro.props.level);
+---
+<span class={`piste piste--${l.cls}`} data-piste>{l.ja}</span>

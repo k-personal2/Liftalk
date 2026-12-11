@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#FF5A00"></rect><g fill="none" stroke="#0E0E0E" color="#0E0E0E" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.6 5.6) scale(2.2)"><path d="M2 3.4l20 3.4" stroke-width="1.7280000000000002"></path><circle cx="14.6" cy="5.3" r="1.4040000000000001" fill="currentColor" stroke="none"></circle><path d="M14.6 5.3v13.6" stroke-width="2.052"></path><path d="M14.6 18.9H6.4" stroke-width="2.592"></path><circle cx="11.6" cy="9.4" r="2.052" fill="currentColor" stroke="none"></circle><path d="M12 12.4l.5 4.4H8.2l-1 4.2" stroke-width="2.2680000000000002"></path></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E3D8C"/><stop offset=".7" stop-color="#2467C4"/><stop offset="1" stop-color="#7DB2E8"/></linearGradient>
+<clipPath id="c"><rect width="64" height="64" rx="15"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="64" height="64" fill="url(#sky)"/>
+<path d="M0 55 L13 49 L22 52 L36 43 L46 50 L54 46 L64 51 V64 H0Z" fill="#F4F8FB"/>
+<path d="M-2 11 L66 22" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M31 16.4 V26" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="31" cy="16.4" r="2.8" fill="#fff"/>
+<path d="M22 25 h18 a8 8 0 0 1 8 8 v6 a8 8 0 0 1 -8 8 h-12 l-8.5 6.5 l2 -6.9 a8 8 0 0 1 -7.5 -7.6 v-6 a8 8 0 0 1 8 -8z" fill="#FF5A00"/>
+<g fill="#fff"><circle cx="23.5" cy="36" r="2.4"/><circle cx="31" cy="36" r="2.4"/><circle cx="38.5" cy="36" r="2.4"/></g>
+</g></svg>
