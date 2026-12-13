@@ -1,6 +1,7 @@
 ---
-/* Icon-only listen button. app.ts reads data-speak on click, so no per-button script is needed. */
+/* Icon-only listen button. app.ts reads data-speak / data-audio on click, so no per-button script is needed. */
 import Icon from "./Icon.astro";
+import { audioSrc } from "../lib/audio-src";
 
 interface Props {
   /** Text to read aloud. */
@@ -13,4 +14,4 @@ const { text, lang, size = "md" } = Astro.props;
 // Accessible name starts with "Listen" so voice-control users can say it.
 const label = lang?.startsWith("zh") ? `Listen in Chinese: ${text}` : `Listen: ${text}`;
 ---
-<button class:list={["iconbtn", { "iconbtn--lg": size === "lg" }]} type="button" data-speak={text} data-speak-lang={lang} aria-label={label}><Icon id="i-speak" /></button>
+<button class:list={["iconbtn", { "iconbtn--lg": size === "lg" }]} type="button" data-speak={text} data-speak-lang={lang} data-audio={audioSrc(text, lang)} aria-label={label}><Icon id="i-speak" /></button>

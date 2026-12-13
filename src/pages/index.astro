@@ -9,6 +9,7 @@ import { CATEGORIES, QUICK_CHIPS } from "../data/phrases";
 import { GLOSSARY } from "../data/glossary";
 import { getCategory, phraseUrl, searchUrl, todayInfo } from "../lib/phrases";
 import { websiteJsonLd } from "../lib/seo";
+import { audioSrc } from "../lib/audio-src";
 
 // Build-day values; the script below swaps in the visitor's date (one phrase per day, same for everyone).
 const t = todayInfo();
@@ -58,7 +59,7 @@ const c = getCategory(p.cat);
               <span class="meta__cat" lang="en">{c.name}</span>
             </div>
             <div class="ticket__actions">
-              <button class="btn-listen-sm" type="button" data-speak={p.en}><Icon id="i-speak" /> Listen</button>
+              <button class="btn-listen-sm" type="button" data-speak={p.en} data-audio={audioSrc(p.en)}><Icon id="i-speak" /> Listen</button>
               <button class="favbtn" type="button" data-fav={p.id} aria-pressed="false" aria-label={`Save: ${p.en}`}>☆</button>
             </div>
           </div>
@@ -101,6 +102,7 @@ const c = getCategory(p.cat);
   import { getCategory, levelOf, phraseUrl, todayInfo } from "../lib/phrases";
   import type { Phrase } from "../data/phrases";
   import { paintFavs } from "../scripts/app";
+  import { audioPath } from "../lib/audio";
 
   // The page was built on another day: refill the ticket and "More for today" for the visitor's date.
   const ticket = document.getElementById("ticket")!;
@@ -116,7 +118,12 @@ const c = getCategory(p.cat);
     piste.className = `piste piste--${l.cls}`;
     piste.textContent = l.ja;
     root.querySelector(".meta__cat")!.textContent = getCategory(p.cat).name;
-    root.querySelector<HTMLElement>("[data-speak]")?.setAttribute("data-speak", p.en);
+    const speak = root.querySelector<HTMLElement>("[data-speak]");
+    if (speak) {
+      speak.dataset.speak = p.en;
+      // Audio files exist for every phrase or for none (npm run audio), so follow what the build found.
+      if (speak.dataset.audio) speak.dataset.audio = audioPath(p.en);
+    }
     const fav = root.querySelector<HTMLElement>("[data-fav]")!;
     fav.dataset.fav = String(p.id);
     fav.setAttribute("aria-label", `Save: ${p.en}`);

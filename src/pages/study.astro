@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
 import { STUDY_POOL } from "../lib/phrases";
+import { audioSrc } from "../lib/audio-src";
 
 const first = STUDY_POOL[0];
 ---
@@ -21,7 +22,7 @@ const first = STUDY_POOL[0];
     <div class="flash__answer" id="answer" hidden>
       <div class="flash__rule"></div>
       <p class="flash__en" id="flashEn" lang="en">{first.en}</p>
-      <button class="btn-listen" type="button" id="listen" data-speak={first.en}><Icon id="i-speak" /> Listen</button>
+      <button class="btn-listen" type="button" id="listen" data-speak={first.en} data-audio={audioSrc(first.en)}><Icon id="i-speak" /> Listen</button>
     </div>
   </div>
   <div class="study-foot">
@@ -33,6 +34,7 @@ const first = STUDY_POOL[0];
 <script>
   import { STUDY_POOL } from "../lib/phrases";
   import { getStudyIdx, setStudyIdx } from "../lib/favs";
+  import { audioPath } from "../lib/audio";
 
   const $ = (id: string) => document.getElementById(id)!;
   const answer = $("answer"), reveal = $("reveal"), next = $("next");
@@ -45,6 +47,8 @@ const first = STUDY_POOL[0];
     $("flashJa").textContent = p.ja;
     $("flashEn").textContent = p.en;
     $("listen").dataset.speak = p.en;
+    // Audio files exist for every phrase or for none, so follow what the build found for the first card.
+    if ($("listen").dataset.audio) $("listen").dataset.audio = audioPath(p.en);
     answer.hidden = true;
     reveal.hidden = false;
     next.hidden = true;
