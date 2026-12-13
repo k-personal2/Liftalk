@@ -39,7 +39,14 @@ function log(msg: string) {
   if (debugEl) debugEl.textContent += `${new Date().toLocaleTimeString()} ${msg}\n`;
 }
 
-function speak(text: string, lang = "en-US") {
+// Chrome fills the voice list asynchronously and returns [] until then, so a first tap would fall back to the
+// system default voice (on macOS that plays through the OS speech output, which can be silent). Load it up front.
+if ("speechSynthesis" in window) {
+  speechSynthesis.getVoices();
+  speechSynthesis.addEventListener?.("voiceschanged", () => speechSynthesis.getVoices());
+}
+
+function speak(text: string, lang = "en-US", useDefaultVoice = false) {
   if (!("speechSynthesis" in window)) {
     toast("音声に未対応のブラウザです");
     return;
@@ -58,10 +65,12 @@ function speak(text: string, lang = "en-US") {
   const u = new SpeechSynthesisUtterance(text);
   u.lang = lang;
   u.rate = 0.9;
+  // Chrome: its own "Google …" voices play through the tab like any other audio, unlike OS voices.
   // iOS's default pick for a bare lang can be a novelty/Eloquence voice that plays silence on the web,
-  // so prefer Apple's standard voices (built-in "compact" first). Elsewhere none match and the system default is used.
+  // so prefer Apple's standard voices there (built-in "compact" first). Otherwise the system default is used.
   const exact = matches.filter((x) => norm(x.lang) === norm(lang));
-  let voice =
+  let voice = useDefaultVoice ? undefined :
+    exact.find((x) => !x.localService && x.name.startsWith("Google")) ??
     exact.find((x) => x.voiceURI.startsWith("com.apple.voice.compact.")) ??
     exact.find((x) => x.voiceURI.startsWith("com.apple.voice.")) ??
     matches.find((x) => x.voiceURI.startsWith("com.apple.voice."));
@@ -82,7 +91,10 @@ function speak(text: string, lang = "en-US") {
   // "interrupted"/"canceled" are our own cancel(); anything else is worth surfacing.
   u.onerror = (e) => {
     log(`onerror ${e.error}`);
-    if (e.error !== "interrupted" && e.error !== "canceled") toast(`音声を再生できませんでした（${e.error}）`);
+    if (e.error === "interrupted" || e.error === "canceled") return;
+    // Google voices are streamed: when offline (or the service fails) retry once with the device's own voice.
+    if (u.voice && !u.voice.localService) return speak(text, lang, true);
+    toast(`音声を再生できませんでした（${e.error}）`);
   };
   // iOS Safari silently drops an utterance queued in the same tick as cancel(),
   // so only cancel when something is playing, and queue the new one after it settles.
