@@ -16,12 +16,15 @@ interface Props {
   bare?: boolean;
   /** JSON-LD objects describing this page; must match what is visible on it. */
   jsonLd?: Record<string, unknown>[];
+  /** Shorter, punchier copy for link previews (X, LINE, Slack…), which cut long text. Defaults to title / description. */
+  ogTitle?: string;
+  ogDescription?: string;
 }
 
 const HOME_TITLE = "Liftalk（リフトーク）｜スキー・スノボで使える英会話フレーズ";
 const DEFAULT_DESC =
-  `スキー・スノーボード中、海外の友達に言いたいのに出てこない一言を英語で。リフトでの会話、パークや地形、パウダー、ツリーラン、転倒時、休憩まで${CATEGORIES.length}のシーン別に${PHRASES.length}フレーズ。音声で発音を確認でき、中国語訳とスラング用語集付き。`;
-const { title, description = DEFAULT_DESC, active = "home", noindex = false, width, bare = false, jsonLd = [] } = Astro.props;
+  `ゴンドラやリフトで外国人と乗り合わせても、英語で話せる。スキー・スノボで使う英会話フレーズ${PHRASES.length}個を${CATEGORIES.length}のシーン別に、ゴンドラでの会話の流れ、JAPOWやYard saleなどのゲレンデスラングまで音声付きで。`;
+const { title, description = DEFAULT_DESC, active = "home", noindex = false, width, bare = false, jsonLd = [], ogTitle, ogDescription } = Astro.props;
 const fullTitle = title ? `${title} | Liftalk` : HOME_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL("/og.png", Astro.site);
@@ -45,8 +48,8 @@ const ogImage = new URL("/og.png", Astro.site);
   <link rel="sitemap" href="/sitemap-index.xml" />
   <meta property="og:type" content={Astro.url.pathname === "/" ? "website" : "article"} />
   <meta property="og:site_name" content="Liftalk" />
-  <meta property="og:title" content={fullTitle} />
-  <meta property="og:description" content={description} />
+  <meta property="og:title" content={ogTitle ?? fullTitle} />
+  <meta property="og:description" content={ogDescription ?? description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:image" content={ogImage} />

@@ -1,0 +1,4 @@
+# The glossary was merged into the slang dictionary. Browsers keep the #fragment across a redirect,
+# so old links such as /glossary/#send-it still land on the same term.
+/glossary/ /slang/ 301
+/glossary /slang/ 301

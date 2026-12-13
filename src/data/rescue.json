@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "categoryId": "misheard",
+      "label": "聞き取れない",
+      "labelEn": "Didn't catch that",
+      "hint": "聞き返すのは失礼じゃない。Sorry を先に付けて、笑顔でもう一回。",
+      "phrases": [
+        { "id": "misheard-1", "en": "Sorry, could you say that again?", "ja": "すみません、もう一回言ってもらえますか？", "phoneticHint": "ソーリー、クッジュー セイ ザット アゲン？", "isPro": false },
+        { "id": "misheard-2", "en": "A little slower, please?", "ja": "もう少しゆっくりお願いできますか？", "phoneticHint": "ア リトル スロウワー、プリーズ？", "isPro": false },
+        { "id": "misheard-3", "en": "Sorry, it's loud in here!", "ja": "ごめんなさい、ここ音がうるさくて！", "phoneticHint": "ソーリー、イッツ ラウド イン ヒア！", "isPro": false },
+        { "id": "misheard-4", "en": "What does that mean?", "ja": "それってどういう意味ですか？", "phoneticHint": "ワット ダズ ザット ミーン？", "isPro": false },
+        { "id": "misheard-5", "en": "Sorry, my English isn't great.", "ja": "ごめんなさい、英語があまり得意じゃなくて", "phoneticHint": "ソーリー、マイ イングリッシュ イズント グレイト", "isPro": true },
+        { "id": "misheard-6", "en": "Could you type it on my phone?", "ja": "私のスマホに打ってもらえますか？", "phoneticHint": "クッジュー タイプ イット オン マイ フォウン？", "isPro": true }
+      ]
+    },
+    {
+      "categoryId": "stuck",
+      "label": "言葉に詰まった",
+      "labelEn": "Lost for words",
+      "hint": "沈黙は3秒までならセーフ。考え中だと伝えるか、新しい質問で相手に話してもらう。",
+      "phrases": [
+        { "id": "stuck-1", "en": "Let me think… how do you say it?", "ja": "えーっと…なんて言えばいいかな", "phoneticHint": "レッミー シンク…ハウ ドゥ ユー セイ イット？", "isPro": false },
+        { "id": "stuck-2", "en": "What's your favorite run so far?", "ja": "今のところ一番好きなコースはどこですか？", "phoneticHint": "ワッツ ユア フェイヴリット ラン ソー ファー？", "isPro": false },
+        { "id": "stuck-3", "en": "Have you been to Japan before?", "ja": "日本には前にも来たことありますか？", "phoneticHint": "ハヴュー ビン トゥ ジャパン ビフォー？", "isPro": false },
+        { "id": "stuck-4", "en": "Any plans for tonight?", "ja": "今夜は何か予定ありますか？", "phoneticHint": "エニー プランズ フォー トゥナイト？", "isPro": false },
+        { "id": "stuck-5", "en": "What's the best mountain you've ever ridden?", "ja": "今まで滑った中で最高の山はどこですか？", "phoneticHint": "ワッツ ザ ベスト マウンテン ユーヴ エヴァー リドゥン？", "isPro": true },
+        { "id": "stuck-6", "en": "How's the snow back home this year?", "ja": "今年の地元の雪はどうですか？", "phoneticHint": "ハウズ ザ スノウ バック ホウム ディス イヤー？", "isPro": true }
+      ]
+    },
+    {
+      "categoryId": "wrapUp",
+      "label": "そろそろ降りる",
+      "labelEn": "Wrapping up",
+      "hint": "到着が近いのは最高の言い訳。前向きな一言で終われば、気まずさは残らない。",
+      "phrases": [
+        { "id": "wrapUp-1", "en": "Oh, we're almost at the top!", "ja": "あ、もうすぐ着きますね！", "phoneticHint": "オー、ウィアー オールモウスト アット ザ トップ！", "isPro": false },
+        { "id": "wrapUp-2", "en": "It was really nice talking with you.", "ja": "お話しできて楽しかったです", "phoneticHint": "イット ワズ リアリー ナイス トーキン ウィズ ユー", "isPro": false },
+        { "id": "wrapUp-3", "en": "Have a good one!", "ja": "良い一日を！", "phoneticHint": "ハヴァ グッ ワン！", "isPro": false },
+        { "id": "wrapUp-4", "en": "Maybe see you on the slopes!", "ja": "またゲレンデで会えたら！", "phoneticHint": "メイビー シー ユー オン ザ スロウプス！", "isPro": false },
+        { "id": "wrapUp-5", "en": "Want to take a run together?", "ja": "一本一緒に滑りませんか？", "phoneticHint": "ウォントゥ テイク ア ラン トゥゲザー？", "isPro": true },
+        { "id": "wrapUp-6", "en": "Want to swap Instagrams?", "ja": "インスタ交換しませんか？", "phoneticHint": "ウォントゥ スワップ インスタグラムズ？", "isPro": true }
+      ]
+    }
+  ]
+}

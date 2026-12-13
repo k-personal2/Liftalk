@@ -1,0 +1,214 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import SlangCard from "../components/SlangCard.astro";
+import Faq from "../components/Faq.astro";
+import { RESCUE, SLANG, SLANG_CATEGORIES, getSlang, slangUrl } from "../lib/slang";
+import { AREA_PAGES, areaUrl, scenesUrl } from "../lib/scenes";
+import { breadcrumbs, definedTermSet, faqPage, type FaqItem } from "../lib/seo";
+import { audioSrc } from "../lib/audio-src";
+import "../styles/slang.css";
+
+const PATH = "/slang/";
+const title = `スキー・スノボの英語スラング${SLANG.length}選｜JAPOW・Yard saleの意味と返し方`;
+const description = `JAPOW、Send it、Yard sale、Stoked…。リフトやゴンドラで外国人スキーヤー・スノーボーダーが使う英語スラング${SLANG.length}語の意味と直訳のギャップ、例文、言われた時の返し方。カタカナ発音と音声付き。`;
+
+// Questions people search, answered from the dictionary itself so the page and the JSON-LD never drift apart.
+const term = (id: string) => getSlang(id) ?? (() => { throw new Error(`slang.astro: unknown slang "${id}"`); })();
+const japow = term("japow"), yardSale = term("yard-sale"), sendIt = term("send-it");
+const faq: FaqItem[] = [
+  { q: "JAPOWとはどういう意味？", a: `${japow.meaningJa}。外国人スキーヤーがよく使う造語です。`, en: japow.exampleEn, href: slangUrl(japow), hrefLabel: "JAPOWの意味と使い方" },
+  { q: "スノボで「Yard sale」とはどういう意味？", a: `${yardSale.meaningJa}。直訳は「${yardSale.literalMeaning}」で、道具が並ぶ様子をガレージセールに見立てた表現です。`, en: yardSale.exampleEn, href: slangUrl(yardSale), hrefLabel: "Yard saleの意味と使い方" },
+  { q: "「Send it!」と言われたら何て返す？", a: `${sendIt.meaningJa}という意味の掛け声。返すならこの一言：${sendIt.replyJa}`, en: sendIt.replyEn, href: slangUrl(sendIt), hrefLabel: "Send it!の意味と使い方" },
+  { q: "知らないスラングを言われて聞き取れなかったら？", a: `素直に聞き返すのが一番。${RESCUE.note}`, en: RESCUE.phraseEn, href: scenesUrl, hrefLabel: "ゴンドラでの会話の流れを練習する" },
+];
+---
+<Layout
+  title={title}
+  description={description}
+  active="slang"
+  jsonLd={[
+    breadcrumbs([{ name: "スラング辞典", path: PATH }]),
+    definedTermSet(
+      "ゲレンデスラング解読辞典",
+      PATH,
+      SLANG.map((s) => ({ name: s.term, description: s.meaningJa, path: slangUrl(s) })),
+    ),
+    faqPage(faq),
+  ]}
+>
+  <h1 class="h1">
+    <span lang="en">Slanguage</span>
+    <span class="h1__ja">ゲレンデスラング解読辞典</span>
+  </h1>
+  <p class="lede">
+    リフトやゴンドラで外国人がポンポン使う英語スラング{SLANG.length}語。<br />
+    意味、直訳とのギャップ、言われた時の返し方まで、片手でサッと引けます。
+  </p>
+
+  <section class="rescue" aria-labelledby="rescue-title">
+    <h2 class="rescue__label" id="rescue-title">{RESCUE.title}</h2>
+    <p class="rescue__en" lang="en" translate="no">{RESCUE.phraseEn}</p>
+    <p class="rescue__ja">{RESCUE.phraseJa}</p>
+    <button class="btn-listen-sm" type="button" data-speak={RESCUE.phraseEn} data-audio={audioSrc(RESCUE.phraseEn)}><Icon id="i-speak" /> Listen</button>
+    <p class="rescue__note">{RESCUE.note}</p>
+  </section>
+
+  {/* <search> carries the sticky class: a sticky box stays inside its parent, so the form inside it couldn't stick. */}
+  <search class="slang-filter" aria-label="スラングを絞り込む">
+    <form id="slangFilter">
+      <div class="searchbar searchbar--sm">
+        <input
+          name="q"
+          type="search"
+          placeholder="例：JAPOW、じゃぱう、パウダー…"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="search"
+          aria-label="スラングを検索（英語・カタカナ・日本語の意味）"
+        />
+      </div>
+      <fieldset class="seg hscroll">
+        <legend class="sr-only">カテゴリ</legend>
+        {SLANG_CATEGORIES.map((c) => (
+          <label class="seg__item"><input type="radio" name="cat" value={c.id} checked={c.id === "all"} /><span>{c.label}</span></label>
+        ))}
+        <label class="seg__item seg__item--fav"><input type="checkbox" name="fav" /><span>★ 保存<span class="seg__n" id="favN"></span></span></label>
+      </fieldset>
+    </form>
+  </search>
+
+  {/* The visible count updates on every keystroke; screen readers get the debounced #slangStatus instead. */}
+  <p class="slang-count" id="slangCount">{SLANG.length}語</p>
+  <p class="sr-only" id="slangStatus" role="status"></p>
+  <div class="slang-list" id="slangList">
+    {SLANG.map((s) => <SlangCard slang={s} />)}
+  </div>
+  <div class="empty" id="slangEmpty" hidden>
+    <p class="empty__title" id="slangEmptyTitle">No slang found.</p>
+    <p class="empty__body" id="slangEmptyBody"></p>
+  </div>
+
+  <Faq items={faq} />
+
+  <section aria-labelledby="talk">
+    <h2 class="h3" id="talk">スラングを会話で使ってみる</h2>
+    <ul class="list">
+      <li>
+        <a class="row" href={scenesUrl}>
+          <span class="row__text"><span class="slang-page__row-title">ゴンドラ英会話</span><span class="row__ja">乗車から降りるまで、4ステップの会話の流れ</span></span>
+          <Icon id="i-chevron" />
+        </a>
+      </li>
+    </ul>
+    <ul class="chips slang-areas">
+      {AREA_PAGES.map((a) => <li><a class="chip" href={areaUrl(a)}>{a.name}の英会話</a></li>)}
+    </ul>
+  </section>
+</Layout>
+
+<script>
+  import { fold } from "../lib/slang-text";
+  import { getSlangFavs, setSlangFavs } from "../lib/favs";
+  import { toast } from "../scripts/app";
+
+  const form = document.getElementById("slangFilter") as HTMLFormElement;
+  const input = form.elements.namedItem("q") as HTMLInputElement;
+  const cats = form.elements.namedItem("cat") as RadioNodeList;
+  const favOnly = form.elements.namedItem("fav") as HTMLInputElement;
+  const list = document.getElementById("slangList")!;
+  const cards = [...list.querySelectorAll<HTMLElement>(".slang")];
+  const countEl = document.getElementById("slangCount")!;
+  const statusEl = document.getElementById("slangStatus")!;
+  const favN = document.getElementById("favN")!;
+  const empty = document.getElementById("slangEmpty")!;
+  const emptyTitle = document.getElementById("slangEmptyTitle")!;
+  const emptyBody = document.getElementById("slangEmptyBody")!;
+
+  // Announce the result count once typing pauses, not on every keystroke.
+  let announceTimer: number | undefined;
+  function announce(n: number) {
+    clearTimeout(announceTimer);
+    announceTimer = window.setTimeout(() => {
+      statusEl.textContent = n ? `${n}語見つかりました` : "見つかりませんでした";
+    }, 500);
+  }
+
+  function apply(e?: Event) {
+    const q = fold(input.value);
+    const cat = cats.value || "all";
+    const favs = new Set(getSlangFavs());
+    let n = 0;
+    for (const el of cards) {
+      const show =
+        (cat === "all" || el.dataset.cat === cat) &&
+        (!favOnly.checked || favs.has(el.id)) &&
+        (!q || el.dataset.key!.includes(q));
+      el.hidden = !show;
+      if (show) n++;
+    }
+    countEl.textContent = `${n}語`;
+    if (e) announce(n); // only for the user's own input, not the restore on load / back navigation
+    empty.hidden = n > 0;
+    if (favOnly.checked && favs.size === 0) {
+      emptyTitle.textContent = "Nothing saved yet.";
+      emptyBody.textContent = "よく聞く・覚えたいスラングは、カードの☆で保存できます。";
+    } else {
+      emptyTitle.textContent = "No slang found.";
+      emptyBody.textContent = "英語のつづり、カタカナ、日本語の意味のどれでも探せます。例：「パウダー」「sick」";
+    }
+    // Keep the search and category in the URL so a filtered list can be shared; saved-only is per device, so it stays out.
+    const params = new URLSearchParams();
+    if (input.value.trim()) params.set("q", input.value.trim());
+    if (cat !== "all") params.set("cat", cat);
+    const qs = params.toString();
+    history.replaceState(null, "", `${location.pathname}${qs ? `?${qs}` : ""}${location.hash}`);
+  }
+
+  function paintFavs() {
+    const favs = getSlangFavs();
+    list.querySelectorAll<HTMLButtonElement>("[data-slang-fav]").forEach((btn) => {
+      const on = favs.includes(btn.dataset.slangFav!);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.textContent = on ? "★" : "☆";
+    });
+    favN.textContent = favs.length ? ` ${favs.length}` : "";
+  }
+
+  list.addEventListener("click", (e) => {
+    const btn = (e.target as Element).closest<HTMLButtonElement>("[data-slang-fav]");
+    if (!btn) return;
+    const id = btn.dataset.slangFav!;
+    const favs = getSlangFavs();
+    const i = favs.indexOf(id);
+    if (i > -1) favs.splice(i, 1);
+    else favs.push(id);
+    setSlangFavs(favs);
+    toast(i > -1 ? "Removed" : "Saved");
+    paintFavs();
+    if (favOnly.checked) apply();
+  });
+
+  input.addEventListener("input", apply);
+  form.addEventListener("change", apply);
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    input.blur(); // close the on-screen keyboard so the results are visible
+  });
+
+  const params = new URLSearchParams(location.search);
+  input.value = params.get("q") ?? "";
+  const cat = params.get("cat");
+  if (cat && [...cats].some((r) => (r as HTMLInputElement).value === cat)) cats.value = cat;
+  paintFavs();
+  if (location.search) apply();
+  // Coming back via the back button restores the page from cache: storage may have changed on another page.
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) {
+      paintFavs();
+      apply();
+    }
+  });
+</script>

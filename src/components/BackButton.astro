@@ -1,4 +1,10 @@
 ---
 import Icon from "./Icon.astro";
+
+interface Props {
+  /** Where to go when there is no in-site history to step back through. */
+  href?: string;
+}
+const { href = "/" } = Astro.props;
 ---
-<a class="backbtn" href="/" data-back aria-label="戻る"><Icon id="i-back" /></a>
+<a class="backbtn" href={href} data-back aria-label="戻る"><Icon id="i-back" /></a>

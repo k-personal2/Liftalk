@@ -6,7 +6,8 @@ import Icon from "../../components/Icon.astro";
 import SpeakButton from "../../components/SpeakButton.astro";
 import Piste from "../../components/Piste.astro";
 import { PHRASES, type Phrase } from "../../data/phrases";
-import { categoryUrl, getCategory, glossaryUrl, phrasesIn, phraseUrl, termsIn, zhRuby } from "../../lib/phrases";
+import { categoryUrl, getCategory, phrasesIn, phraseUrl, zhRuby } from "../../lib/phrases";
+import { slangUrl, termsIn } from "../../lib/slang";
 import { breadcrumbs } from "../../lib/seo";
 import { audioSrc } from "../../lib/audio-src";
 
@@ -30,7 +31,7 @@ const ruby = zhRuby(p);
     <a class="pill" href={categoryUrl(c)} lang="en">{c.name}</a>
     <Piste level={p.level} />
   </div>
-  <h1 class="detail__en" lang="en">{p.en}</h1>
+  <h1 class="detail__en" lang="en" translate="no">{p.en}</h1>
   <p class="detail__ja">{p.ja}</p>
   <div class="actions">
     <button class="btn-primary" type="button" data-speak={p.en} data-audio={audioSrc(p.en)}><Icon id="i-speak" /> Listen</button>
@@ -54,12 +55,12 @@ const ruby = zhRuby(p);
   </details>
   {terms.length > 0 && (
     <section aria-labelledby="terms">
-      <h2 class="h3" id="terms">In the glossary</h2>
+      <h2 class="h3" id="terms">Slang in this phrase</h2>
       <ul class="list">
         {terms.map((g) => (
           <li>
-            <a class="row" href={glossaryUrl(g)}>
-              <span class="row__text"><span class="row__en" lang="en">{g.term}</span><span class="row__ja">{g.ja}</span></span>
+            <a class="row" href={slangUrl(g)}>
+              <span class="row__text"><span class="row__en" lang="en" translate="no">{g.term}</span><span class="row__ja">{g.meaningJa}</span></span>
               <Icon id="i-chevron" />
             </a>
           </li>
@@ -74,7 +75,7 @@ const ruby = zhRuby(p);
         {related.map((r) => (
           <li>
             <a class="row" href={phraseUrl(r)}>
-              <span class="row__text"><span class="row__en" lang="en">{r.en}</span><span class="row__ja">{r.ja}</span></span>
+              <span class="row__text"><span class="row__en" lang="en" translate="no">{r.en}</span><span class="row__ja">{r.ja}</span></span>
               <Icon id="i-chevron" />
             </a>
           </li>

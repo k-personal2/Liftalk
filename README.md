@@ -20,11 +20,17 @@ npm run deploy   # Cloudflare にデプロイ（要 `npx wrangler login`）
 | パス | 役割 |
 | --- | --- |
 | `src/data/phrases.ts` | フレーズ・カテゴリー・クイックチップ（**コンテンツはここだけ編集**） |
+| `src/data/scenes.json` / `rescue.json` / `areas.json` | シーン会話（6×4ステップ）・緊急レスキュー・エリア別置換。`isPro` で無料/有料を切替 |
+| `src/lib/scenes.ts` | シーンデータの型・ビルド時検証・`{slot}` 置換・有料判定（設計は `docs/scenes-architecture.md`） |
+| `src/pages/scenes/` / `areas/` / `slang/[id].astro` | ゴンドラ英会話（`/scenes/`）、エリア別（`/areas/<id>/`）、スラング1語1ページ（`/slang/<id>/`）。シーン⇄スラング⇄エリアは相互リンク |
+| `src/components/Faq.astro` + `faqPage()`（`src/lib/seo.ts`） | 表示中のQ&AとFAQPage JSON-LDを同じデータから出す |
+| `src/data/slang.json` | スラング解読辞典（`/slang/`）の全データ。`id` は URL アンカー兼お気に入りのキーなので変えない。`match` はそのスラングを使うフレーズを探す正規表現（フレーズ詳細と相互リンク） |
+| `src/lib/slang.ts` / `slang-text.ts` | スラングの型・ビルド時検証・フレーズとの紐付け ／ 検索用の正規化（かな・全半角・アクセント無視）と読み上げ文字列。ページの JS は後者だけを読み込む |
 | `src/lib/phrases.ts` | 検索・URL・Study/Today の対象範囲 |
-| `src/lib/favs.ts` | localStorage（`liftalk.favs.v1` / `liftalk.study.v1`、プロトタイプと互換） |
+| `src/lib/favs.ts` | localStorage（`liftalk.favs.v1` / `liftalk.study.v1`、プロトタイプと互換。スラングは `liftalk.slangFavs.v1`） |
 | `src/layouts/Layout.astro` | PCサイドバー / SP下タブ / meta / フォント |
 | `src/components/` | PhraseCard, CategoryTile, SearchBar, Nav, Icon など |
-| `src/pages/` | `/`, `/phrase/[id]/`, `/category/[id]/`, `/search/?q=`, `/study/`, `/saved/` |
+| `src/pages/` | `/`, `/phrase/[id]/`, `/category/[id]/`, `/search/?q=`, `/slang/?q=&cat=`, `/study/`, `/saved/`（旧 `/glossary/` は `public/_redirects` で `/slang/` へ 301） |
 | `src/scripts/app.ts` | 全ページ共通 JS（読み上げ・保存・戻る・トースト） |
 | `src/styles/global.css` | デザイントークン（`:root`）＋全スタイル。860px以下でSPレイアウト |
 | `build/` | 元のバニラJSプロトタイプ（参照用） |

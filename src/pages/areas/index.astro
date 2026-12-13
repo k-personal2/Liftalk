@@ -1,0 +1,35 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BackButton from "../../components/BackButton.astro";
+import { AREA_PAGES, areaUrl, areasUrl, scenesUrl } from "../../lib/scenes";
+import { breadcrumbs } from "../../lib/seo";
+import "../../styles/scenes.css";
+
+const names = AREA_PAGES.map((a) => a.name).join("・");
+---
+<Layout
+  title={`エリア別スキー・スノボ英語｜${names}`}
+  description={`${names}のゴンドラで外国人と話すための英会話。その土地のグルメ・温泉・コースの話題を英語で振るフレーズを、カタカナ読みと音声付きで。`}
+  ogTitle="ニセコ・白馬・富良野…エリア別のゴンドラ英会話"
+  width="narrow"
+  jsonLd={[breadcrumbs([{ name: "ゴンドラ英会話", path: scenesUrl }, { name: "エリア別", path: areasUrl }])]}
+>
+  <BackButton href={scenesUrl} />
+  <header class="banner">
+    <h1 class="banner__title">
+      <span class="banner__name">エリア別スキー・スノボ英語</span>
+      <span class="banner__ja" lang="en">Local Gondola Talk</span>
+    </h1>
+    <p class="banner__lede">滑っているエリアのグルメ・温泉・コースの話題を英語で。ご当地ネタは、外国人との会話がいちばん盛り上がる話題です。</p>
+  </header>
+
+  <ul class="scene-list">
+    {AREA_PAGES.map((a) => (
+      <li class="scene-tile">
+        <span class="scene-tile__no" lang="en">{a.nameEn}</span>
+        <h2 class="scene-tile__title"><a class="scene-tile__link" href={areaUrl(a)}>{a.name}で使える英語</a></h2>
+        <p class="scene-tile__sum">{a.intro}</p>
+      </li>
+    ))}
+  </ul>
+</Layout>

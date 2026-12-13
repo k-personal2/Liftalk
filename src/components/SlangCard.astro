@@ -1,0 +1,57 @@
+---
+/* One slang entry on /slang/ (each term also has its own page, /slang/<id>/). Pre-rendered for SEO; the page script only toggles `hidden` (data-cat / data-key) and the ☆. */
+import SpeakButton from "./SpeakButton.astro";
+import { phraseUrl } from "../lib/phrases";
+import Icon from "./Icon.astro";
+import { phrasesUsing, searchKey, slangCategoryLabel, slangUrl, type Slang } from "../lib/slang";
+import { speakText } from "../lib/slang-text";
+
+interface Props {
+  slang: Slang;
+}
+const { slang: s } = Astro.props;
+const examples = phrasesUsing(s);
+const termId = `${s.id}-term`;
+---
+<article class="slang" id={s.id} data-cat={s.category} data-key={searchKey(s)} aria-labelledby={termId}>
+  <div class="slang__head">
+    <div class="slang__title">
+      <h2 class="slang__term" id={termId} lang="en" translate="no"><a class="slang__term-link" href={slangUrl(s)}>{s.term}</a></h2>
+      <p class="slang__kana">{s.phonetic}<span class="slang__cat">{slangCategoryLabel(s.category)}</span></p>
+    </div>
+    <div class="slang__actions">
+      <SpeakButton text={speakText(s.term)} size="lg" />
+      <button class="favbtn" type="button" data-slang-fav={s.id} aria-pressed="false" aria-label={`Save: ${s.term}`}>☆</button>
+    </div>
+  </div>
+
+  <p class="slang__meaning">{s.meaningJa}</p>
+  <p class="slang__literal"><span class="slang__tag">直訳</span>{s.literalMeaning}</p>
+
+  <div class="slang__line">
+    <p class="slang__label">こう言われる</p>
+    <div class="slang__say">
+      <p class="slang__en" lang="en" translate="no">{s.exampleEn}</p>
+      <SpeakButton text={s.exampleEn} />
+    </div>
+    <p class="slang__ja">{s.exampleJa}</p>
+  </div>
+  <div class="slang__line slang__line--reply">
+    <p class="slang__label">返すなら</p>
+    <div class="slang__say">
+      <p class="slang__en" lang="en" translate="no">{s.replyEn}</p>
+      <SpeakButton text={s.replyEn} />
+    </div>
+    <p class="slang__ja">{s.replyJa}</p>
+  </div>
+
+  {examples.length > 0 && (
+    <div class="slang__more">
+      <p class="slang__label">Liftalkのフレーズで使う</p>
+      <ul class="chips">
+        {examples.map((p) => <li><a class="chip" href={phraseUrl(p)} lang="en" translate="no">{p.en}</a></li>)}
+      </ul>
+    </div>
+  )}
+  <a class="slang__detail" href={slangUrl(s)}>「<span lang="en" translate="no">{s.term}</span>」の意味と使い方<Icon id="i-chevron" /></a>
+</article>

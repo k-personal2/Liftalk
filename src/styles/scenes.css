@@ -1,0 +1,96 @@
+/* Scene practice pages (/scenes/). Imported only by those pages, so other pages don't pay for it.
+   Colors, radii and fonts come from the :root tokens in global.css. Mobile first. */
+
+.banner__lede{margin:14px 0 0;font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.7;color:#E3EEFA}
+
+.tag{
+  display:inline-block;margin-right:8px;padding:3px 9px;border-radius:6px;background:var(--paper);
+  font-family:var(--jp);font-weight:700;font-size:13px;line-height:1.4;color:var(--ink-3);vertical-align:1px;
+}
+.tag--plain{padding:0;background:none}
+
+/* ---------- list ---------- */
+.scene-list{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.scene-tile{
+  position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);transition:border-color .15s,box-shadow .15s;
+}
+.scene-tile:has(.scene-tile__link):hover{box-shadow:var(--shadow-hover);border-color:var(--sky-mid)}
+.scene-tile:has(.scene-tile__link:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
+.scene-tile__no{font-weight:900;font-size:13px;line-height:1;letter-spacing:.02em;color:var(--orange-text)}
+.scene-tile__title{margin:0;font-family:var(--jp);font-weight:700;font-size:19px;line-height:1.45}
+.scene-tile__link,.scene-tile__link:hover{color:inherit;outline:none}
+.scene-tile__link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.scene-tile__sum{margin:0;font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.65;color:var(--ink-3)}
+.scene-tile--soon{background:transparent;border-style:dashed}
+.scene-tile--soon .scene-tile__no{color:var(--ink-4)}
+.scene-tile__soon{align-self:flex-start;padding:5px 10px;border-radius:999px;background:var(--line-soft);font-family:var(--jp);font-weight:700;font-size:13px;line-height:1.2;color:var(--ink-3)}
+.scene-row__title{font-family:var(--jp);font-weight:700;font-size:16px;line-height:1.4}
+
+/* ---------- step jump ---------- */
+/* Only 4 links: wrap instead of a sideways scroller, so nothing hides off-screen. */
+.step-jump{margin:0 0 30px}
+.step-jump ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.step-jump a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--paper);color:var(--ink-2);font-family:var(--jp);font-weight:700;font-size:13px;white-space:nowrap;
+}
+.step-jump a:hover{border-color:var(--sky-mid);color:var(--ink)}
+.step-jump a span{font-family:var(--sans);font-weight:900;color:var(--orange-text)}
+
+/* ---------- step ---------- */
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:48px}
+.step{scroll-margin-top:16px}
+.step__time{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--jp);font-weight:700;font-size:17px;line-height:1.35}
+.step__no{
+  flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:900;font-size:15px;
+}
+.step__hint{margin:0 0 14px;padding:14px 16px;background:var(--ice);border-radius:var(--r-sm);font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.75;color:var(--ink-2)}
+
+/* your line: the one thing to read at a glance */
+.say{padding:24px 22px 22px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.say__en{margin:0;font-weight:900;font-size:clamp(26px,6.4vw,38px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.say__ja{margin:12px 0 0;font-family:var(--jp);font-weight:700;font-size:17px;line-height:1.5;color:var(--ink-2)}
+.say__kana{margin:8px 0 0;font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.6;color:var(--ink-3)}
+.say .btn-listen{margin-top:18px;min-height:48px}
+
+.swap{margin:12px 0 0;padding:12px 16px;border:1px dashed var(--line);border-radius:var(--r-sm);font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.75;color:var(--ink-2)}
+.swap .tag{background:var(--orange-tint);color:var(--orange-text)}
+.swap b{font-family:var(--sans);font-weight:800}
+
+/* their replies → your reaction */
+.replies__title{margin:28px 0 12px;font-family:var(--jp);font-weight:700;font-size:16px;line-height:1.4;color:var(--ink-2)}
+.replies{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.reply{display:flex;flex-direction:column;gap:14px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md)}
+.line{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:10px}
+.line__who{
+  margin-top:2px;padding:5px 9px;border-radius:999px;background:var(--ice);color:var(--ink-2);
+  font-family:var(--jp);font-weight:700;font-size:13px;line-height:1.2;white-space:nowrap;
+}
+.line--you{padding-top:14px;border-top:1px solid var(--line-soft)}
+.line--you .line__who{background:var(--orange-tint);color:var(--orange-text)}
+.line__text{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0}
+.line__en{font-weight:800;font-size:18px;line-height:1.3}
+.line__ja{font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.5;color:var(--ink-3)}
+
+@media (min-width:861px){
+  .step-jump{margin:0 0 34px}
+  .say{padding:28px 30px 26px}
+  .reply{padding:18px 20px}
+}
+
+.scene-note{margin:0 0 12px;font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.7;color:var(--ink-3)}
+.scene-note + .chips{margin-top:0}
+
+/* ---------- area pages (/areas/<id>/) ---------- */
+.area-h2{margin:44px 0 16px;font-family:var(--jp);font-weight:700;font-size:20px;line-height:1.45}
+.area-talks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:30px}
+.area-talk{display:flex;flex-direction:column;gap:10px}
+.area-talk__scene{margin:0;font-family:var(--jp);font-weight:700;font-size:16px;line-height:1.45;color:var(--ink-3)}
+.area-words + .area-words{margin-top:24px}
+.area-words__title{margin:0 0 10px;font-family:var(--jp);font-weight:700;font-size:17px}
+.area-words__ja{font-family:var(--jp);font-weight:700;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.area-words__note{font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.6;color:var(--ink-3)}
+.area-more{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:12px;font-family:var(--jp);font-weight:700;font-size:16px}
+.area-more svg{width:16px;height:16px}
