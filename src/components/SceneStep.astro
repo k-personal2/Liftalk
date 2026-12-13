@@ -1,0 +1,62 @@
+---
+/* One step of a scene's practice page: tip → your line (big) → their likely replies, each with a reaction to say back.
+   Listen buttons use app.ts's data-speak handler, so this component ships no JS. */
+import Icon from "./Icon.astro";
+import SpeakButton from "./SpeakButton.astro";
+import { audioSrc } from "../lib/audio-src";
+import { pickCandidate, type Area, type SlotName, type resolveStep } from "../lib/scenes";
+
+interface Props {
+  step: ReturnType<typeof resolveStep>;
+  no: number;
+  area: Area;
+}
+const { step: s, no, area } = Astro.props;
+
+// What to put in place of the area word when riding somewhere else.
+const SWAP_TO: Record<SlotName, string> = {
+  food: "その土地の名物",
+  onsen: "近くの温泉の名前",
+  snow: "今日の雪の様子",
+  run: "好きなコース名",
+};
+const swaps = s.slots.map((slot) => ({ slot, c: pickCandidate(area, slot) }));
+---
+<li class="step" id={s.phase}>
+  <h2 class="step__time"><span class="step__no" aria-hidden="true">{no}</span>{s.timingLabel}</h2>
+  <p class="step__hint"><span class="tag">コツ</span>{s.situationHint}</p>
+
+  <div class="say">
+    <p class="say__en" lang="en" translate="no">{s.userPhraseEn}</p>
+    <p class="say__ja">{s.userPhraseJa}</p>
+    <p class="say__kana"><span class="tag tag--plain">読み方</span>{s.phoneticHint}</p>
+    <button class="btn-listen" type="button" data-speak={s.userPhraseEn} data-audio={audioSrc(s.userPhraseEn)} aria-label={`Listen: ${s.userPhraseEn}`}>
+      <Icon id="i-speak" /> Listen
+    </button>
+  </div>
+
+  {swaps.map(({ slot, c }) => (
+    <p class="swap">
+      <span class="tag">言い換えOK</span>
+      <b lang="en" translate="no">{c.en}</b>（{c.ja}）は、{SWAP_TO[slot]}に置き換えて使えます。{c.note}
+    </p>
+  ))}
+
+  <h3 class="replies__title">相手の返しと、こう返す</h3>
+  <ul class="replies">
+    {s.expectedReplies.map((r) => (
+      <li class="reply">
+        <div class="line">
+          <span class="line__who">相手</span>
+          <p class="line__text"><span class="line__en" lang="en" translate="no">{r.en}</span><span class="line__ja">{r.ja}</span></p>
+          <SpeakButton text={r.en} />
+        </div>
+        <div class="line line--you">
+          <span class="line__who">あなた</span>
+          <p class="line__text"><span class="line__en" lang="en" translate="no">{r.reactionEn}</span><span class="line__ja">{r.reactionJa}</span></p>
+          <SpeakButton text={r.reactionEn} />
+        </div>
+      </li>
+    ))}
+  </ul>
+</li>

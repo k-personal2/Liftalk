@@ -1,0 +1,141 @@
+---
+/* One page per slang term, so a search like "JAPOW 意味" or "yard sale 意味 スノボ" can land on a page about exactly that.
+   The section headings are the questions people search; the FAQPage JSON-LD repeats those same visible Q&As. */
+import type { GetStaticPaths } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import BackButton from "../../components/BackButton.astro";
+import Icon from "../../components/Icon.astro";
+import SpeakButton from "../../components/SpeakButton.astro";
+import { phraseUrl } from "../../lib/phrases";
+import { areaUrl, sceneUrl } from "../../lib/scenes";
+import {
+  SLANG, SLANG_PATH, areasWithSlang, phrasesUsing, relatedSlang, scenesUsing, slangCategoryLabel, slangUrl, type Slang,
+} from "../../lib/slang";
+import { speakText } from "../../lib/slang-text";
+import { breadcrumbs, definedTerm, faqPage } from "../../lib/seo";
+import "../../styles/slang.css";
+
+export const getStaticPaths = (() => SLANG.map((s) => ({ params: { id: s.id }, props: { slang: s } }))) satisfies GetStaticPaths;
+
+const { slang: s } = Astro.props as { slang: Slang };
+const path = slangUrl(s);
+const cat = slangCategoryLabel(s.category);
+const phrases = phrasesUsing(s);
+const scenes = scenesUsing(s);
+const areas = areasWithSlang(s);
+const related = relatedSlang(s);
+
+// "造語" (coined word) has no literal translation to quote.
+const literal = s.literalMeaning === "造語" ? "英語の造語" : `直訳は「${s.literalMeaning}」`;
+const qMeaning = `「${s.term}」の意味は？`;
+const qReply = `「${s.term}」と言われたら何て返す？`;
+---
+<Layout
+  title={`${s.term}（${s.phonetic}）の意味とは？スキー・スノボ英語スラング`}
+  description={`${s.term}（${s.phonetic}）は「${s.meaningJa}」という意味のゲレンデスラング（${literal}）。例文 “${s.exampleEn}” と、言われた時の返し方を音声付きで。`}
+  ogTitle={`「${s.term}」ってどういう意味？｜スキー・スノボのスラング`}
+  ogDescription={`${s.meaningJa}。外国人に言われた時の返し方も音声付きで。`}
+  width="narrow"
+  jsonLd={[
+    breadcrumbs([{ name: "スラング辞典", path: SLANG_PATH }, { name: s.term, path }]),
+    definedTerm({ name: s.term, alternateName: s.phonetic, description: s.meaningJa, path }, SLANG_PATH),
+    faqPage([
+      { q: qMeaning, a: `${s.meaningJa}。直訳：${s.literalMeaning}` }, // matches the two visible lines below
+      { q: qReply, a: s.replyJa, en: s.replyEn },
+    ]),
+  ]}
+>
+  <BackButton href={SLANG_PATH} />
+  <div class="pill-row">
+    <a class="pill" href={`${SLANG_PATH}?cat=${s.category}`}>{cat}</a>
+  </div>
+  <h1 class="slang-page__title"><span lang="en" translate="no">{s.term}</span><span class="slang-page__sub">の意味と使い方</span></h1>
+  <div class="slang-page__read">
+    <p class="slang-page__kana">読み方：{s.phonetic}</p>
+    <SpeakButton text={speakText(s.term)} size="lg" />
+  </div>
+
+  <section class="slang-page__sec" aria-labelledby="meaning">
+    <h2 class="slang-page__h2" id="meaning">{qMeaning}</h2>
+    <p class="slang-page__meaning">{s.meaningJa}</p>
+    <p class="slang__literal"><span class="slang__tag">直訳</span>{s.literalMeaning}</p>
+  </section>
+
+  <section class="slang-page__sec" aria-labelledby="example">
+    <h2 class="slang-page__h2" id="example">こんなふうに使われる</h2>
+    <div class="slang__line">
+      <div class="slang__say">
+        <p class="slang__en" lang="en" translate="no">{s.exampleEn}</p>
+        <SpeakButton text={s.exampleEn} />
+      </div>
+      <p class="slang__ja">{s.exampleJa}</p>
+    </div>
+  </section>
+
+  <section class="slang-page__sec" aria-labelledby="reply">
+    <h2 class="slang-page__h2" id="reply">{qReply}</h2>
+    <div class="slang__line slang__line--reply">
+      <div class="slang__say">
+        <p class="slang__en" lang="en" translate="no">{s.replyEn}</p>
+        <SpeakButton text={s.replyEn} />
+      </div>
+      <p class="slang__ja">{s.replyJa}</p>
+    </div>
+  </section>
+
+  {scenes.length > 0 && (
+    <section aria-labelledby="in-scenes">
+      <h2 class="h3" id="in-scenes">この表現が出てくるゴンドラ会話</h2>
+      <ul class="list">
+        {scenes.map((sc) => (
+          <li>
+            <a class="row" href={sceneUrl(sc)}>
+              <span class="row__text"><span class="slang-page__row-title">{sc.title}</span><span class="row__ja" lang="en">{sc.titleEn}</span></span>
+              <Icon id="i-chevron" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {phrases.length > 0 && (
+    <section aria-labelledby="in-phrases">
+      <h2 class="h3" id="in-phrases">Liftalkのフレーズで使う</h2>
+      <ul class="list">
+        {phrases.map((p) => (
+          <li>
+            <a class="row" href={phraseUrl(p)}>
+              <span class="row__text"><span class="row__en" lang="en" translate="no">{p.en}</span><span class="row__ja">{p.ja}</span></span>
+              <Icon id="i-chevron" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {areas.length > 0 && (
+    <section aria-labelledby="in-areas">
+      <h2 class="h3" id="in-areas">このスラングをよく聞くエリア</h2>
+      <ul class="chips">
+        {areas.map((a) => <li><a class="chip" href={areaUrl(a)}>{a.name}の英会話</a></li>)}
+      </ul>
+    </section>
+  )}
+
+  <section aria-labelledby="related">
+    <h2 class="h3" id="related">ほかの「{cat}」のスラング</h2>
+    <ul class="list">
+      {related.map((r) => (
+        <li>
+          <a class="row" href={slangUrl(r)}>
+            <span class="row__text"><span class="row__en" lang="en" translate="no">{r.term}</span><span class="row__ja">{r.meaningJa}</span></span>
+            <Icon id="i-chevron" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="slang-page__all" href={SLANG_PATH}>スラング辞典（全{SLANG.length}語）を見る<Icon id="i-chevron" /></a>
+  </section>
+</Layout>

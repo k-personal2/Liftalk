@@ -27,3 +27,8 @@ export const getShowZh = (): boolean => read<unknown>(ZH_KEY, false) === true;
 export const setShowZh = (on: boolean) => write(ZH_KEY, on);
 
 export const FAVS_EVENT = "liftalk:favs";
+
+// Slang dictionary favourites: kept apart from phrase favourites because the ids are strings (slang.json `id`).
+const SLANG_FAV_KEY = "liftalk.slangFavs.v1";
+export const getSlangFavs = (): string[] => read<string[]>(SLANG_FAV_KEY, []);
+export const setSlangFavs = (ids: string[]) => write(SLANG_FAV_KEY, ids);

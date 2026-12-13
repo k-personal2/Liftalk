@@ -1,0 +1,122 @@
+---
+/* One page per ski area, for searches like "ニセコ スキー 英語". Everything on it is area-specific:
+   each scene's local-talk step filled with this area's words, the local words themselves, and slang heard there. */
+import type { GetStaticPaths } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import BackButton from "../../components/BackButton.astro";
+import Icon from "../../components/Icon.astro";
+import SpeakButton from "../../components/SpeakButton.astro";
+import { audioSrc } from "../../lib/audio-src";
+import {
+  AREA_PAGES, PRACTICE_SCENES, SCENES, SLOTS, SLOT_NAMES, areaUrl, areasUrl, resolveStep, sceneUrl, scenesUrl, type Area,
+} from "../../lib/scenes";
+import { SLANG_PATH, slangForArea, slangUrl } from "../../lib/slang";
+import { breadcrumbs } from "../../lib/seo";
+import "../../styles/scenes.css";
+
+export const getStaticPaths = (() => AREA_PAGES.map((a) => ({ params: { id: a.areaId }, props: { area: a } }))) satisfies GetStaticPaths;
+
+const { area } = Astro.props as { area: Area };
+const path = areaUrl(area);
+const published = new Set(PRACTICE_SCENES.map((s) => s.sceneId));
+const talks = SCENES.map((scene) => ({ scene, step: resolveStep(scene.steps.find((s) => s.phase === "local")!, area) }));
+const slang = slangForArea(area);
+const others = AREA_PAGES.filter((a) => a.areaId !== area.areaId);
+const top = (slot: (typeof SLOT_NAMES)[number]) => area.slots[slot][0].ja;
+---
+<Layout
+  title={`${area.name}で使えるスキー・スノボ英語｜ゴンドラで話せるローカル英会話`}
+  description={`${area.name}のゴンドラで外国人と話すなら？${top("food")}・${top("onsen")}・${top("run")}など、ローカルの話題を英語で振るフレーズと返し方を音声付きで。${slang[0] ? `${slang[0].term}などよく聞くスラングの意味も。` : ""}`}
+  ogTitle={`${area.name}のゴンドラで外国人と話せる英語フレーズ`}
+  ogDescription={`${top("food")}、${top("onsen")}…${area.name}ならではの話題を英語で。カタカナ読みと音声付き。`}
+  width="narrow"
+  jsonLd={[breadcrumbs([{ name: "ゴンドラ英会話", path: scenesUrl }, { name: "エリア別", path: areasUrl }, { name: area.name, path }])]}
+>
+  <BackButton href={areasUrl} />
+  <header class="banner">
+    <h1 class="banner__title">
+      <span class="banner__name">{area.name}で使えるスキー・スノボ英語</span>
+      <span class="banner__ja" lang="en">{area.nameEn} · Gondola Talk</span>
+    </h1>
+    <p class="banner__lede">{area.intro}</p>
+  </header>
+
+  <section aria-labelledby="talk">
+    <h2 class="area-h2" id="talk">ゴンドラで{area.name}の話題を振るフレーズ</h2>
+    <ul class="area-talks">
+      {talks.map(({ scene, step }) => (
+        <li class="area-talk">
+          <h3 class="area-talk__scene">
+            {published.has(scene.sceneId) ? <a href={sceneUrl(scene)}>{scene.title}</a> : scene.title}
+          </h3>
+          <div class="say">
+            <p class="say__en" lang="en" translate="no">{step.userPhraseEn}</p>
+            <p class="say__ja">{step.userPhraseJa}</p>
+            <p class="say__kana"><span class="tag tag--plain">読み方</span>{step.phoneticHint}</p>
+            <button class="btn-listen" type="button" data-speak={step.userPhraseEn} data-audio={audioSrc(step.userPhraseEn)} aria-label={`Listen: ${step.userPhraseEn}`}>
+              <Icon id="i-speak" /> Listen
+            </button>
+          </div>
+          <div class="reply">
+            <div class="line">
+              <span class="line__who">相手</span>
+              <p class="line__text"><span class="line__en" lang="en" translate="no">{step.expectedReplies[0].en}</span><span class="line__ja">{step.expectedReplies[0].ja}</span></p>
+              <SpeakButton text={step.expectedReplies[0].en} />
+            </div>
+            <div class="line line--you">
+              <span class="line__who">あなた</span>
+              <p class="line__text"><span class="line__en" lang="en" translate="no">{step.expectedReplies[0].reactionEn}</span><span class="line__ja">{step.expectedReplies[0].reactionJa}</span></p>
+              <SpeakButton text={step.expectedReplies[0].reactionEn} />
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="words">
+    <h2 class="area-h2" id="words">会話に使える{area.name}のローカルネタ</h2>
+    {SLOT_NAMES.map((slot) => (
+      <section class="area-words" aria-labelledby={`w-${slot}`}>
+        <h3 class="area-words__title" id={`w-${slot}`}>{SLOTS[slot].label}</h3>
+        <ul class="list">
+          {area.slots[slot].map((c) => (
+            <li class="row">
+              <span class="row__text">
+                <span class="row__en" lang="en" translate="no">{c.en}</span>
+                <span class="area-words__ja">{c.ja}（{c.phoneticHint}）</span>
+                <span class="area-words__note">{c.note}</span>
+              </span>
+              <SpeakButton text={c.en} size="lg" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </section>
+
+  {slang.length > 0 && (
+    <section aria-labelledby="slang">
+      <h2 class="area-h2" id="slang">{area.name}のゲレンデでよく聞くスラング</h2>
+      <ul class="list">
+        {slang.map((s) => (
+          <li>
+            <a class="row" href={slangUrl(s)}>
+              <span class="row__text"><span class="row__en" lang="en" translate="no">{s.term}</span><span class="row__ja">{s.meaningJa}</span></span>
+              <Icon id="i-chevron" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="area-more" href={SLANG_PATH}>スラング辞典をすべて見る<Icon id="i-chevron" /></a>
+    </section>
+  )}
+
+  <section aria-labelledby="others">
+    <h2 class="h3" id="others">ほかのエリア</h2>
+    <ul class="chips">
+      {others.map((a) => <li><a class="chip" href={areaUrl(a)}>{a.name}</a></li>)}
+    </ul>
+    <a class="area-more" href={scenesUrl}>シーン別のゴンドラ英会話を練習する<Icon id="i-chevron" /></a>
+  </section>
+</Layout>

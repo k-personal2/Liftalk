@@ -1,0 +1,79 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BackButton from "../../components/BackButton.astro";
+import Faq from "../../components/Faq.astro";
+import Icon from "../../components/Icon.astro";
+import { AREA_PAGES, PRACTICE_SCENES, SCENES, areaUrl, areasUrl, getRescue, sceneUrl, scenesUrl } from "../../lib/scenes";
+import { RESCUE as SLANG_RESCUE, SLANG, SLANG_PATH } from "../../lib/slang";
+import { breadcrumbs, faqPage, type FaqItem } from "../../lib/seo";
+import "../../styles/scenes.css";
+
+const ready = new Set(PRACTICE_SCENES.map((s) => s.sceneId));
+const opener = SCENES[0].steps[0];
+const misheard = getRescue("misheard"), stuck = getRescue("stuck"), wrapUp = getRescue("wrapUp");
+
+// Answers come from the scene and rescue data, so this Q&A and its JSON-LD stay in step with the content.
+const faq: FaqItem[] = [
+  { q: "ゴンドラで外国人に話しかける最初の一言は？", a: opener.situationHint, en: opener.userPhraseEn, href: sceneUrl(SCENES[0]), hrefLabel: "この会話の流れを見る" },
+  { q: "ゴンドラで英語が聞き取れなかった時はどうする？", a: misheard.hint, en: misheard.phrases[0].en },
+  { q: "話題が尽きて沈黙してしまったら？", a: stuck.hint, en: stuck.phrases[1].en },
+  { q: "降りる時、会話をスマートに切り上げるには？", a: wrapUp.hint, en: wrapUp.phrases[0].en },
+  { q: "外国人のスラングがわからない時は？", a: SLANG_RESCUE.note, en: SLANG_RESCUE.phraseEn, href: SLANG_PATH, hrefLabel: "ゲレンデスラング辞典を見る" },
+];
+---
+<Layout
+  title="ゴンドラで外国人と英会話｜スキー・スノボの会話の流れと返し方"
+  description={`ゴンドラやリフトで外国人スキーヤー・スノーボーダーと乗り合わせたら？最初の一言 “${opener.userPhraseEn}” から降り際まで、4ステップのフレーズと相手の返しへの答え方を音声付きで練習。聞き取れない時の切り返しも。`}
+  ogTitle="ゴンドラで外国人と2人きり。最初の一言、言えますか？"
+  ogDescription="乗ってから降りるまでの数分間を、4ステップの英会話で。相手の返しへの答え方も音声付き。"
+  width="narrow"
+  jsonLd={[breadcrumbs([{ name: "ゴンドラ英会話", path: scenesUrl }]), faqPage(faq)]}
+>
+  <BackButton />
+  <header class="banner">
+    <h1 class="banner__title">
+      <span class="banner__name">ゴンドラ英会話</span>
+      <span class="banner__ja" lang="en">Gondola Talk</span>
+    </h1>
+    <p class="banner__lede">ゴンドラで外国人と乗り合わせた数分間を、4ステップで。最初の一言から、相手の返しへの答え方まで練習できます。</p>
+  </header>
+
+  <section aria-labelledby="scenes-title">
+    <h2 class="h3" id="scenes-title">シーンを選ぶ</h2>
+    <ol class="scene-list">
+      {SCENES.map((s) => (
+        <li class:list={["scene-tile", { "scene-tile--soon": !ready.has(s.sceneId) }]}>
+          <span class="scene-tile__no" lang="en">Scene {s.sceneId}</span>
+          <h3 class="scene-tile__title">
+            {ready.has(s.sceneId) ? <a class="scene-tile__link" href={sceneUrl(s)}>{s.title}</a> : s.title}
+          </h3>
+          <p class="scene-tile__sum">{s.summary}</p>
+          {!ready.has(s.sceneId) && <span class="scene-tile__soon">準備中</span>}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="areas-title">
+    <h2 class="h3" id="areas-title">エリア別のローカル英会話</h2>
+    <p class="scene-note">グルメ・温泉・コースなど、その土地の話題を英語で振るフレーズ。</p>
+    <ul class="chips">
+      {AREA_PAGES.map((a) => <li><a class="chip" href={areaUrl(a)}>{a.name}</a></li>)}
+      <li><a class="chip" href={areasUrl}>エリア一覧</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="slang-title">
+    <h2 class="h3" id="slang-title">外国人がよく使うスラング</h2>
+    <ul class="list">
+      <li>
+        <a class="row" href={SLANG_PATH}>
+          <span class="row__text"><span class="scene-row__title">ゲレンデスラング辞典（{SLANG.length}語）</span><span class="row__ja">JAPOW、Send it、Yard sale…の意味と返し方</span></span>
+          <Icon id="i-chevron" />
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <Faq items={faq} />
+</Layout>

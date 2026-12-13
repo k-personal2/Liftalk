@@ -32,6 +32,8 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+/* Keep focused elements and #anchors clear of the fixed mobile tab bar (0px on desktop). */
+html{scroll-padding-bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 12px)}
 body{
   background:var(--bg);color:var(--ink);font-family:var(--sans);
   -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
@@ -141,6 +143,39 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .chip:hover{color:var(--ink);border-color:var(--sky-mid)}
 .hero .chip{border-color:transparent;background:rgba(255,255,255,.94)}
 .hero .chip:hover{background:#fff;box-shadow:0 0 0 2px #fff}
+
+/* .hscroll: a sideways chip row that shows it scrolls. The element sets its own overflow-x (it may only scroll on phones).
+   Default: a thin scrollbar. Where scroll-driven animations work, the scrollbar is swapped for edge fades that appear
+   only when there is more to scroll that way (no fade when everything fits). Gated on motion preference too: the
+   reduced-motion rule below turns animations off, and the scrollbar must then stay as the cue. */
+@property --fade-start{syntax:"<length>";inherits:false;initial-value:0px}
+@property --fade-end{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes hscroll-fade-start{to{--fade-start:var(--fade-size)}}
+@keyframes hscroll-fade-end{from{--fade-end:var(--fade-size)}}
+.hscroll{scrollbar-width:thin}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    .hscroll{
+      --fade-size:40px;
+      scrollbar-width:none;
+      /* Focused chips scroll clear of the faded edges. */
+      scroll-padding-inline:var(--fade-size);
+      mask:
+        linear-gradient(#000,#000) no-clip subtract,
+        linear-gradient(to right,#000,transparent) 0 0/var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to right,transparent,#000) 100% 0/var(--fade-end) 100% no-repeat no-clip;
+      /* Longhands, not the shorthand: the minifier expands it with a 0s duration, which some engines won't run on a
+         scroll timeline. Any non-zero time is stretched over the scroll range. */
+      animation-name:hscroll-fade-start,hscroll-fade-end;
+      animation-duration:1ms;
+      animation-timing-function:linear;
+      animation-fill-mode:both;
+      animation-timeline:scroll(self inline);
+      animation-range:0 var(--fade-size),calc(100% - var(--fade-size)) 100%;
+    }
+    .hscroll::-webkit-scrollbar{display:none}
+  }
+}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .grid--cat{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
@@ -300,17 +335,6 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .banner__name{display:block;font-weight:900;font-size:clamp(26px,4vw,38px);line-height:1.05;letter-spacing:-.02em}
 .banner__ja{display:block;margin-top:10px;font-family:var(--jp);font-weight:700;font-size:14px;line-height:1.3;color:#E3EEFA}
 
-/* ---------- glossary ---------- */
-.glossary-title{margin-top:30px}
-.glossary{margin:0;display:grid;gap:14px}
-.glossary__item{padding:20px 22px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);scroll-margin-top:20px}
-.glossary__item:target{border-color:var(--sky-mid);box-shadow:0 0 0 3px var(--ice)}
-.glossary__term{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:900;font-size:22px;line-height:1.2;letter-spacing:-.015em}
-.glossary__ja{margin:6px 0 0;font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.6;color:var(--ink-2)}
-.glossary__examples{margin:14px 0 0}
-.glossary__label{font-family:var(--jp);font-weight:700;font-size:12.5px;color:var(--ink-3)}
-.glossary__examples .chips{margin-top:8px}
-
 /* ---------- study ---------- */
 .study-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .study-progress{font-weight:800;font-size:13px;color:var(--ink-4);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -345,8 +369,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   .hero__ridge{height:90px}
   .grid,.grid--cat{grid-template-columns:1fr}
   .searchbar input{padding:17px 16px;font-size:16px}
-  .hero .chips{flex-wrap:nowrap;overflow-x:auto;margin:14px -20px 0;padding:2px 20px 4px;scrollbar-width:none}
-  .hero .chips::-webkit-scrollbar{display:none}
+  /* 6px block padding keeps the focus ring inside the scroller's clip; margin trimmed to keep the row where it was. */
+  .hero .chips{flex-wrap:nowrap;overflow-x:auto;margin:10px -20px 0;padding:6px 20px}
   .section-head{margin:40px 0 16px}
   .ticket-wrap{margin-top:-104px}
   .ticket{--stub:0px;grid-template-columns:1fr;
@@ -369,7 +393,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   .detail__ja{font-size:17px}
   .actions{position:sticky;bottom:calc(var(--tabbar-h) + 12px);z-index:5}
   .tabbar{
-    display:grid;grid-template-columns:repeat(3,1fr);align-items:center;
+    display:grid;grid-auto-flow:column;grid-auto-columns:1fr;align-items:center;
     position:fixed;left:0;right:0;bottom:0;height:var(--tabbar-h);z-index:40;
     background:var(--paper);border-top:1px solid var(--line);
     padding-bottom:env(safe-area-inset-bottom);

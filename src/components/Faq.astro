@@ -1,0 +1,47 @@
+---
+/* Visible Q&A. Pass the same items to faqPage() (lib/seo.ts) so the JSON-LD always matches what is on screen. */
+import Icon from "./Icon.astro";
+import SpeakButton from "./SpeakButton.astro";
+import type { FaqItem } from "../lib/seo";
+
+interface Props {
+  items: FaqItem[];
+  title?: string;
+  id?: string;
+}
+const { items, title = "よくある質問", id = "faq" } = Astro.props;
+---
+<section class="faq" aria-labelledby={id}>
+  <h2 class="h3" id={id}>{title}</h2>
+  <ul class="faq__list">
+    {items.map((it) => (
+      <li class="faq__item">
+        <h3 class="faq__q">{it.q}</h3>
+        <p class="faq__a">{it.a}</p>
+        {it.en && (
+          <p class="faq__en">
+            <span lang="en" translate="no">{it.en}</span>
+            <SpeakButton text={it.en} />
+          </p>
+        )}
+        {it.href && (
+          <a class="faq__more" href={it.href}>{it.hrefLabel ?? "詳しく見る"}<Icon id="i-chevron" /></a>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .faq__list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .faq__item{padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md)}
+  .faq__q{margin:0;font-family:var(--jp);font-weight:700;font-size:17px;line-height:1.5}
+  .faq__q::before{content:"Q.";margin-right:8px;font-family:var(--sans);font-weight:900;color:var(--orange-text)}
+  .faq__a{margin:8px 0 0;font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.75;color:var(--ink-2)}
+  .faq__en{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;padding:10px 10px 10px 14px;
+    border-radius:var(--r-sm);background:var(--bg);font-weight:800;font-size:17px;line-height:1.35;
+  }
+  .faq__more{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:6px;font-family:var(--jp);font-weight:700;font-size:16px}
+  .faq__more :global(svg){width:16px;height:16px}
+</style>

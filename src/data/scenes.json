@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "phases": [
+    { "phase": "boarding", "timingLabel": "乗車直後（0-1分）" },
+    { "phase": "background", "timingLabel": "出身・滞在・状況（1-4分）" },
+    { "phase": "local", "timingLabel": "雪質・コース・ローカル情報（4-7分）" },
+    { "phase": "farewell", "timingLabel": "降り際・別れ（7分-）" }
+  ],
+  "scenes": [
+    {
+      "sceneId": "01",
+      "slug": "solo-silence",
+      "title": "ソロ同士の気まずい無言",
+      "titleEn": "Solo riders, awkward silence",
+      "seoTitle": "ゴンドラで外国人と2人きり、無言が気まずい時の英会話",
+      "summary": "1対1で無言のまま数分。最初の一言さえ出れば、あとは質問を1つずつ重ねるだけ。",
+      "steps": [
+        {
+          "stepId": "01-boarding",
+          "phase": "boarding",
+          "timingLabel": "乗車直後（0-1分）",
+          "situationHint": "座ったら目を合わせて軽く笑顔。最初はYes/Noで返せる雪の一言が一番気楽。",
+          "userPhraseEn": "Pretty good snow today, huh?",
+          "userPhraseJa": "今日はいい雪ですね",
+          "phoneticHint": "プリティ グッ スノウ トゥデイ、ハ？",
+          "expectedReplies": [
+            { "en": "Yeah, it's amazing!", "ja": "うん、最高だね！", "reactionEn": "Right? I'm so stoked.", "reactionJa": "ですよね、テンション上がります" },
+            { "en": "It's a bit icy up top.", "ja": "上の方はちょっとアイスバーンだよ", "reactionEn": "Ah, good to know. Thanks!", "reactionJa": "なるほど、助かります！" },
+            { "en": "Sorry, what?", "ja": "え、なんて？", "reactionEn": "Just saying — good snow today!", "reactionJa": "いい雪だねって言っただけです！" }
+          ],
+          "isPro": false
+        },
+        {
+          "stepId": "01-background",
+          "phase": "background",
+          "timingLabel": "出身・滞在・状況（1-4分）",
+          "situationHint": "出身 → 滞在期間の順に聞くと自然。答えに一言リアクションを返してから次の質問へ。",
+          "userPhraseEn": "Where are you visiting from?",
+          "userPhraseJa": "どこから来たんですか？",
+          "phoneticHint": "ウェア ラ ユー ヴィジティン フロム？",
+          "expectedReplies": [
+            { "en": "I'm from Australia.", "ja": "オーストラリアからだよ", "reactionEn": "Oh nice! How long are you here?", "reactionJa": "いいですね！どのくらい滞在するんですか？" },
+            { "en": "Singapore. It's my first time seeing snow, actually.", "ja": "シンガポール。実は雪を見るのは初めてなんだ", "reactionEn": "No way! How do you like it?", "reactionJa": "えっ、すごい！どうですか？" },
+            { "en": "I actually live here now.", "ja": "実は今ここに住んでるんだ", "reactionEn": "Oh cool, lucky you!", "reactionJa": "いいなあ、うらやましい！" }
+          ],
+          "isPro": false
+        },
+        {
+          "stepId": "01-local",
+          "phase": "local",
+          "timingLabel": "雪質・コース・ローカル情報（4-7分）",
+          "situationHint": "おすすめは1つだけに絞る。固有名詞は画面の候補をそのまま読めばOK。",
+          "userPhraseEn": "Have you checked out {run} yet?",
+          "userPhraseJa": "{run}はもう行きました？",
+          "phoneticHint": "ハヴュー チェックト アウト {run} イェット？",
+          "expectedReplies": [
+            { "en": "Not yet. Is it good?", "ja": "まだ。いいの？", "reactionEn": "Yeah, it's my favorite. Worth it!", "reactionJa": "はい、一番好きです。行く価値ありますよ！" },
+            { "en": "Yeah, this morning. It was sick!", "ja": "今朝行ったよ。最高だった！", "reactionEn": "Nice! I'm heading there next.", "reactionJa": "いいですね！次そこ行こうかな" },
+            { "en": "Where is that?", "ja": "それってどこ？", "reactionEn": "I'll show you on the map.", "reactionJa": "地図で見せますね" }
+          ],
+          "isPro": false
+        },
+        {
+          "stepId": "01-farewell",
+          "phase": "farewell",
+          "timingLabel": "降り際・別れ（7分-）",
+          "situationHint": "扉が開く30秒前が言いどき。名前や連絡先は聞かなくてOK。",
+          "userPhraseEn": "Enjoy the rest of your day!",
+          "userPhraseJa": "残りの一日も楽しんでください！",
+          "phoneticHint": "エンジョイ ザ レスト オヴ ユア デイ！",
+          "expectedReplies": [
+            { "en": "You too! Have fun.", "ja": "あなたもね！楽しんで", "reactionEn": "Thanks, see you around!", "reactionJa": "ありがとう、またどこかで！" },
+            { "en": "Thanks! Maybe see you on the slopes.", "ja": "ありがとう！ゲレンデで会うかもね", "reactionEn": "Yeah, for sure! Take care.", "reactionJa": "ぜひ！お気をつけて" },
+            { "en": "Cheers, mate!", "ja": "ありがとね！（豪・英の軽いお礼）", "reactionEn": "Cheers!", "reactionJa": "どうも！" }
+          ],
+          "isPro": false
+        }
+      ]
+    },
+    {
+      "sceneId": "02",
+      "slug": "friendly-group",
+      "title": "陽気な外国人グループに混ざる",
+      "titleEn": "Joining a fun group",
+      "seoTitle": "ゴンドラで陽気な外国人グループと話す英会話",
+      "summary": "相席になった仲間グループの盛り上がりに、リアクションから乗っかる。",
+      "steps": [
+        {
+          "stepId": "02-boarding",
+          "phase": "boarding",
+          "timingLabel": "乗車直後（0-1分）",
+          "situationHint": "会話に割り込まず、笑いが起きた瞬間に笑顔で反応。リアクションから入るのが一番自然。",
+          "userPhraseEn": "Sounds like you guys are having fun!",
+          "userPhraseJa": "みなさん楽しそうですね！",
+          "phoneticHint": "サウンズ ライク ユー ガイズ アー ハヴィン ファン！",
+          "expectedReplies": [
+            { "en": "Haha, we're on holiday!", "ja": "はは、休暇中だからね！", "reactionEn": "Love it! Where are you all from?", "reactionJa": "いいですね！みなさんどこから？" },
+            { "en": "Sorry, are we too loud?", "ja": "ごめん、うるさかった？", "reactionEn": "Not at all! It's fun.", "reactionJa": "全然！楽しいです" },
+            { "en": "Come ride with us!", "ja": "一緒に滑ろうよ！", "reactionEn": "Haha, maybe! Thanks!", "reactionJa": "はは、ぜひ！ありがとう！" }
+          ],
+          "isPro": false
+        },
+        {
+          "stepId": "02-background",
+          "phase": "background",
+          "timingLabel": "出身・滞在・状況（1-4分）",
+          "situationHint": "「みんな」単位で聞く。誰か1人が答えてくれれば十分なので、全員の顔を見て話す。",
+          "userPhraseEn": "Are you all friends from home?",
+          "userPhraseJa": "みなさん地元の友達同士ですか？",
+          "phoneticHint": "アー ユー オール フレンズ フロム ホウム？",
+          "expectedReplies": [
+            { "en": "Yeah, we've been friends since school.", "ja": "うん、学生時代からの友達", "reactionEn": "That's awesome. Great crew!", "reactionJa": "最高ですね。いいメンバー！" },
+            { "en": "It's kind of a work trip!", "ja": "一応、社員旅行みたいなもの！", "reactionEn": "Haha, best work trip ever!", "reactionJa": "はは、最高の出張ですね！" },
+            { "en": "We just met at the hostel.", "ja": "ホステルで会ったばかりなんだ", "reactionEn": "No way! That's so cool.", "reactionJa": "えっ、すごい！いいですね" }
+          ],
+          "isPro": false
+        },
+        {
+          "stepId": "02-local",
+          "phase": "local",
+          "timingLabel": "雪質・コース・ローカル情報（4-7分）",
+          "situationHint": "グループは「夜どこ行く？」で盛り上がる。グルメを1つ推して、乗ってきたら地図で場所を見せる。",
+          "userPhraseEn": "You guys have to try {food}!",
+          "userPhraseJa": "{food}はぜひ食べてみてください！",
+          "phoneticHint": "ユー ガイズ ハフトゥ トライ {food}！",
+          "expectedReplies": [
+            { "en": "Where's a good place?", "ja": "どこのお店がいい？", "reactionEn": "Let me show you on the map.", "reactionJa": "地図で見せますね" },
+            { "en": "We had it last night. So good!", "ja": "昨日食べた。めちゃうまかった！", "reactionEn": "Right? Then try {onsen} next!", "reactionJa": "でしょ？次は{onsen}もぜひ！" },
+            { "en": "What is it?", "ja": "それって何？", "reactionEn": "It's a local favorite. Super good!", "reactionJa": "地元の名物です。すごくおいしいですよ！" }
+          ],
+          "isPro": false
+        },
+        {
+          "stepId": "02-farewell",
+          "phase": "farewell",
+          "timingLabel": "降り際・別れ（7分-）",
+          "situationHint": "「みんな」に向けて一言。写真に誘われたら快くOK、自分から誘うのもアリ。",
+          "userPhraseEn": "Have a great trip, guys!",
+          "userPhraseJa": "みなさん、良い旅を！",
+          "phoneticHint": "ハヴァ グレイ トリップ、ガイズ！",
+          "expectedReplies": [
+            { "en": "You too! Wanna grab a photo?", "ja": "あなたもね！写真撮らない？", "reactionEn": "Sure, let's do it!", "reactionJa": "いいですね、撮りましょう！" },
+            { "en": "Come find us at the bar later!", "ja": "あとでバーにおいでよ！", "reactionEn": "Haha, I might! Thanks!", "reactionJa": "はは、行くかも！ありがとう！" },
+            { "en": "Cheers! Shred hard!", "ja": "じゃあね！がっつり滑って！", "reactionEn": "You too, guys!", "reactionJa": "みなさんも！" }
+          ],
+          "isPro": false
+        }
+      ]
+    },
+    {
+      "sceneId": "03",
+      "slug": "gear-compliment",
+      "title": "ギア・ウェア褒めから入る",
+      "titleEn": "Start with a gear compliment",
+      "seoTitle": "ウェアや板をほめて外国人に話しかける英会話",
+      "summary": "ウェアや板を褒めれば、相手が勝手に話してくれる。ギア好き同士の鉄板ルート。",
+      "steps": [
+        {
+          "stepId": "03-boarding",
+          "phase": "boarding",
+          "timingLabel": "乗車直後（0-1分）",
+          "situationHint": "アイテム名＋褒め言葉。jacket を board / helmet / goggles に入れ替えるだけで使える。",
+          "userPhraseEn": "I love your jacket. Where'd you get it?",
+          "userPhraseJa": "そのジャケットいいですね。どこで買ったんですか？",
+          "phoneticHint": "アイ ラヴ ユア ジャケット。ウェアジュー ゲリット？",
+          "expectedReplies": [
+            { "en": "Thanks! I got it back home.", "ja": "ありがとう！地元で買ったんだ", "reactionEn": "It looks great on you.", "reactionJa": "すごく似合ってます" },
+            { "en": "Oh, it's pretty old, actually.", "ja": "実はけっこう古いんだよ", "reactionEn": "Still looks sick!", "reactionJa": "それでもめちゃくちゃかっこいいです！" },
+            { "en": "Thanks! It's from a local brand.", "ja": "ありがとう！地元のブランドなんだ", "reactionEn": "Oh cool, I'll check it out.", "reactionJa": "へえ、調べてみます" }
+          ],
+          "isPro": false
+        },
+        {
+          "stepId": "03-background",
+          "phase": "background",
+          "timingLabel": "出身・滞在・状況（1-4分）",
+          "situationHint": "ギアの話から経験年数へ。答えの中に出身地が出てきたら、そこから話を広げる。",
+          "userPhraseEn": "How long have you been riding?",
+          "userPhraseJa": "滑り始めてどのくらいですか？",
+          "phoneticHint": "ハウ ロング ハヴュー ビン ライディン？",
+          "expectedReplies": [
+            { "en": "About fifteen years. I grew up near the mountains.", "ja": "15年くらい。山の近くで育ったんだ", "reactionEn": "Wow, that explains the style!", "reactionJa": "なるほど、どうりでかっこいいわけだ！" },
+            { "en": "This is my second season.", "ja": "今シーズンで2シーズン目", "reactionEn": "Nice! That's the most fun stage.", "reactionJa": "いいですね！一番楽しい時期だ" },
+            { "en": "I just switched from skiing.", "ja": "スキーから転向したばかりなんだ", "reactionEn": "Oh nice! How do you like it?", "reactionJa": "いいですね！どうですか？" }
+          ],
+          "isPro": true
+        },
+        {
+          "stepId": "03-local",
+          "phase": "local",
+          "timingLabel": "雪質・コース・ローカル情報（4-7分）",
+          "situationHint": "ギア好きは雪質とセッティングの話が好き。雪の話題に乗せて相手の道具をもう一度ほめる。",
+          "userPhraseEn": "Your setup must be fun in {snow}.",
+          "userPhraseJa": "そのギア、{snow}だと楽しそうですね",
+          "phoneticHint": "ユア セタップ マスト ビー ファン イン {snow}",
+          "expectedReplies": [
+            { "en": "Yeah, it floats really well. I'm stoked on it.", "ja": "うん、すごく浮くよ。めちゃくちゃ気に入ってる", "reactionEn": "Nice, I'm jealous!", "reactionJa": "いいなあ、うらやましい！" },
+            { "en": "It's okay. It's more of a park setup.", "ja": "まあまあかな。どちらかというとパーク用", "reactionEn": "Ah, got it. Still looks fun!", "reactionJa": "なるほど。それでも楽しそう！" },
+            { "en": "What are you riding?", "ja": "あなたは何に乗ってるの？", "reactionEn": "Just my old one. It still works!", "reactionJa": "古いやつです。まだ現役！" }
+          ],
+          "isPro": true
+        },
+        {
+          "stepId": "03-farewell",
+          "phase": "farewell",
+          "timingLabel": "降り際・別れ（7分-）",
+          "situationHint": "最後にもう一度ほめて締めると印象に残る。setup は板・ブーツ・ウェア一式を指せる万能語。",
+          "userPhraseEn": "Nice meeting you. Love the setup!",
+          "userPhraseJa": "会えてよかったです。そのギア最高です！",
+          "phoneticHint": "ナイス ミーティン ユー。ラヴ ザ セタップ！",
+          "expectedReplies": [
+            { "en": "Thanks! Have a good one.", "ja": "ありがとう！良い一日を", "reactionEn": "You too!", "reactionJa": "あなたも！" },
+            { "en": "Haha, thanks! Yours is cool too.", "ja": "はは、ありがとう！あなたのもかっこいいよ", "reactionEn": "Oh, thank you!", "reactionJa": "わ、ありがとうございます！" },
+            { "en": "Maybe see you in the park!", "ja": "パークで会うかもね！", "reactionEn": "Yeah, see you there!", "reactionJa": "はい、またそこで！" }
+          ],
+          "isPro": true
+        }
+      ]
+    },
+    {
+      "sceneId": "04",
+      "slug": "first-time-in-japan",
+      "title": "日本初上陸・観光スキーヤー",
+      "titleEn": "First-timer in Japan",
+      "seoTitle": "日本が初めての外国人スキーヤーと話す英会話",
+      "summary": "地図を見たり景色を撮ったりしている初来日の人に。歓迎の一言とローカル情報が喜ばれる。",
+      "steps": [
+        {
+          "stepId": "04-boarding",
+          "phase": "boarding",
+          "timingLabel": "乗車直後（0-1分）",
+          "situationHint": "地図を見ている・景色を撮っている人は初来日のサイン。歓迎の一言から入ると喜ばれやすい。",
+          "userPhraseEn": "Welcome to Japan! First time here?",
+          "userPhraseJa": "日本へようこそ！初めてですか？",
+          "phoneticHint": "ウェルカム トゥ ジャパン！ファースト タイム ヒア？",
+          "expectedReplies": [
+            { "en": "Yes! We came all the way for the JAPOW.", "ja": "うん！ジャパウ（日本のパウダー）目当てで来たんだ", "reactionEn": "You came to the right place!", "reactionJa": "いい所に来ましたね！" },
+            { "en": "Second time! I loved it last year.", "ja": "2回目！去年すごく良かったから", "reactionEn": "Welcome back! Glad you came again.", "reactionJa": "おかえりなさい！また来てくれてうれしいです" },
+            { "en": "Thanks! Is it always this cold?", "ja": "ありがとう！いつもこんなに寒いの？", "reactionEn": "Haha, pretty much in winter!", "reactionJa": "はは、冬はだいたいこんな感じです！" }
+          ],
+          "isPro": false
+        },
+        {
+          "stepId": "04-background",
+          "phase": "background",
+          "timingLabel": "出身・滞在・状況（1-4分）",
+          "situationHint": "旅程を聞くと相手が自然に話してくれる。東京・京都など地名が出たら一言リアクション。",
+          "userPhraseEn": "Where else are you going in Japan?",
+          "userPhraseJa": "日本では他にどこへ行くんですか？",
+          "phoneticHint": "ウェア エルス アー ユー ゴウイン イン ジャパン？",
+          "expectedReplies": [
+            { "en": "Tokyo and Kyoto after this.", "ja": "このあと東京と京都", "reactionEn": "Nice! Kyoto is beautiful in winter.", "reactionJa": "いいですね！冬の京都はきれいですよ" },
+            { "en": "Just skiing this time.", "ja": "今回はスキーだけ", "reactionEn": "Smart. The snow's the best part!", "reactionJa": "わかります。雪が一番ですから！" },
+            { "en": "Not sure yet. Any tips?", "ja": "まだ決めてない。おすすめある？", "reactionEn": "Tokyo for food, Kyoto for temples!", "reactionJa": "グルメなら東京、お寺なら京都です！" }
+          ],
+          "isPro": true
+        },
+        {
+          "stepId": "04-local",
+          "phase": "local",
+          "timingLabel": "雪質・コース・ローカル情報（4-7分）",
+          "situationHint": "観光客は温泉に興味津々。タトゥー不可の施設がある・裸で入るなど、マナーを一言添えると感謝される。",
+          "userPhraseEn": "You should try {onsen} after skiing.",
+          "userPhraseJa": "スキーのあとは{onsen}に行ってみてください",
+          "phoneticHint": "ユー シュッド トライ {onsen} アフター スキーイン",
+          "expectedReplies": [
+            { "en": "What's an onsen?", "ja": "オンセンって何？", "reactionEn": "A hot spring bath. So relaxing!", "reactionJa": "天然のお風呂です。すごく癒されますよ！" },
+            { "en": "Is it okay with tattoos?", "ja": "タトゥーがあっても大丈夫？", "reactionEn": "Some places say no. Better to check first.", "reactionJa": "断られる所もあるので、先に確認するのがおすすめです" },
+            { "en": "Do I have to be naked?", "ja": "裸で入るの？", "reactionEn": "Yes, but it's totally normal here. You'll love it!", "reactionJa": "はい、でもここでは普通のこと。きっと気に入りますよ！" }
+          ],
+          "isPro": true
+        },
+        {
+          "stepId": "04-farewell",
+          "phase": "farewell",
+          "timingLabel": "降り際・別れ（7分-）",
+          "situationHint": "「日本を楽しんで」の気持ちを一言で。写真を頼まれることも多いので、OKなら笑顔で。",
+          "userPhraseEn": "Enjoy your trip in Japan!",
+          "userPhraseJa": "日本の旅を楽しんでください！",
+          "phoneticHint": "エンジョイ ユア トリップ イン ジャパン！",
+          "expectedReplies": [
+            { "en": "Thank you so much! You've been so helpful.", "ja": "本当にありがとう！すごく助かった", "reactionEn": "My pleasure. Have fun!", "reactionJa": "どういたしまして。楽しんで！" },
+            { "en": "Arigato!", "ja": "ありがとう（日本語で）", "reactionEn": "Haha, perfect Japanese!", "reactionJa": "はは、完璧な日本語！" },
+            { "en": "Can I take a photo with you?", "ja": "一緒に写真撮ってもいい？", "reactionEn": "Of course!", "reactionJa": "もちろん！" }
+          ],
+          "isPro": true
+        }
+      ]
+    },
+    {
+      "sceneId": "05",
+      "slug": "family-with-kids",
+      "title": "ファミリー・キッズ連れと相席",
+      "titleEn": "Sharing with a family",
+      "seoTitle": "ゴンドラで外国人の親子連れと話す英会話",
+      "summary": "親子連れとの相席。子どもに話しかけると、親の警戒が一気に解ける。",
+      "steps": [
+        {
+          "stepId": "05-boarding",
+          "phase": "boarding",
+          "timingLabel": "乗車直後（0-1分）",
+          "situationHint": "最初は親ではなく子どもに。目線を下げてゆっくり話す。子どもが反応すれば親も話しやすくなる。",
+          "userPhraseEn": "Hi there! Are you having fun?",
+          "userPhraseJa": "こんにちは！楽しい？",
+          "phoneticHint": "ハイ ゼア！アー ユー ハヴィン ファン？",
+          "expectedReplies": [
+            { "en": "Yeah!", "ja": "うん！", "reactionEn": "Awesome! Me too.", "reactionJa": "いいね！ぼく（わたし）も" },
+            { "en": "Sorry, a bit shy today!", "ja": "（親が）ごめんなさい、今日はちょっと人見知りで", "reactionEn": "No worries at all!", "reactionJa": "全然大丈夫です！" },
+            { "en": "I'm cold!", "ja": "寒い！", "reactionEn": "Almost at the top! Hang in there.", "reactionJa": "もうすぐ頂上だよ！がんばれ" }
+          ],
+          "isPro": false
+        },
+        {
+          "stepId": "05-background",
+          "phase": "background",
+          "timingLabel": "出身・滞在・状況（1-4分）",
+          "situationHint": "親には「いつから滑ってる？」が鉄板。子どもの上達の話から、滞在やスクールの話へ広げる。",
+          "userPhraseEn": "When did your kids start skiing?",
+          "userPhraseJa": "お子さんはいつから滑ってるんですか？",
+          "phoneticHint": "ウェン ディッジュア キッズ スタート スキーイン？",
+          "expectedReplies": [
+            { "en": "This is their first week!", "ja": "今週が初めてなんです！", "reactionEn": "Wow, they're already shredding!", "reactionJa": "すごい、もうガンガン滑ってますね！" },
+            { "en": "Since they were three.", "ja": "3歳からです", "reactionEn": "No wonder they're so good!", "reactionJa": "どうりで上手なわけだ！" },
+            { "en": "They're in ski school here.", "ja": "ここのスキースクールに入ってるの", "reactionEn": "Nice! Kids learn so fast.", "reactionJa": "いいですね！子どもは上達が早いから" }
+          ],
+          "isPro": true
+        },
+        {
+          "stepId": "05-local",
+          "phase": "local",
+          "timingLabel": "雪質・コース・ローカル情報（4-7分）",
+          "situationHint": "ファミリーには食事・休憩の情報が一番うれしい。ご当地グルメを1つ勧めて、子連れで入りやすい場所も添える。",
+          "userPhraseEn": "Have you tried {food} yet?",
+          "userPhraseJa": "{food}はもう食べました？",
+          "phoneticHint": "ハヴュー トライド {food} イェット？",
+          "expectedReplies": [
+            { "en": "Not yet. Is it good for kids?", "ja": "まだ。子どもでも食べられる？", "reactionEn": "I think so. Worth a try!", "reactionJa": "たぶん大丈夫。試す価値ありです！" },
+            { "en": "Where's a good place to eat with kids?", "ja": "子連れで食べやすいお店はある？", "reactionEn": "The base lodge is easy with kids.", "reactionJa": "ふもとのレストハウスが子連れでも楽ですよ" },
+            { "en": "Yes! The kids loved it.", "ja": "うん！子どもたち大喜びだった", "reactionEn": "Haha, that's great!", "reactionJa": "はは、よかった！" }
+          ],
+          "isPro": true
+        },
+        {
+          "stepId": "05-farewell",
+          "phase": "farewell",
+          "timingLabel": "降り際・別れ（7分-）",
+          "situationHint": "降り際は子どもに手を振ってバイバイ。親には「良い休暇を」で締める。",
+          "userPhraseEn": "Bye! Have a great holiday!",
+          "userPhraseJa": "バイバイ！楽しい休暇を！",
+          "phoneticHint": "バイ！ハヴァ グレイ ホリデイ！",
+          "expectedReplies": [
+            { "en": "Say bye-bye!", "ja": "（親が子に）バイバイしようね！", "reactionEn": "Bye-bye! Shred safe!", "reactionJa": "バイバイ！気をつけて楽しんでね！" },
+            { "en": "Thanks for chatting with us!", "ja": "話してくれてありがとう", "reactionEn": "My pleasure. Enjoy!", "reactionJa": "こちらこそ。楽しんでください！" },
+            { "en": "You too! Have fun out there.", "ja": "あなたもね！楽しんで", "reactionEn": "Thanks, you too!", "reactionJa": "ありがとう、そちらも！" }
+          ],
+          "isPro": true
+        }
+      ]
+    },
+    {
+      "sceneId": "06",
+      "slug": "bad-weather-stop",
+      "title": "悪天候・リフト停止のハプニング",
+      "titleEn": "Bad weather & a stopped lift",
+      "seoTitle": "強風・リフト停止中に外国人と話す英会話",
+      "summary": "強風で揺れる・止まる。全員同じ気持ちなので、落ち着いた一言で空気をほぐすチャンス。",
+      "steps": [
+        {
+          "stepId": "06-boarding",
+          "phase": "boarding",
+          "timingLabel": "乗車直後（0-1分）",
+          "situationHint": "強風・吹雪の日は天気の一言が最強の切り出し。揺れたら笑顔で目を合わせるだけでも十分。",
+          "userPhraseEn": "Wow, it's really windy today.",
+          "userPhraseJa": "今日は風が強いですね",
+          "phoneticHint": "ワオ、イッツ リアリー ウィンディ トゥデイ",
+          "expectedReplies": [
+            { "en": "Yeah, I hope they don't close the top.", "ja": "うん、上が閉鎖されないといいけど", "reactionEn": "Me too. Fingers crossed!", "reactionJa": "ですね。祈りましょう！" },
+            { "en": "Is this safe?", "ja": "これ大丈夫？", "reactionEn": "Don't worry. They stop it if it gets too windy.", "reactionJa": "大丈夫、風が強すぎたら止めてくれますよ" },
+            { "en": "I can't see anything up there!", "ja": "上、何も見えない！", "reactionEn": "Yeah, total whiteout!", "reactionJa": "ですね、完全にホワイトアウト！" }
+          ],
+          "isPro": false
+        },
+        {
+          "stepId": "06-background",
+          "phase": "background",
+          "timingLabel": "出身・滞在・状況（1-4分）",
+          "situationHint": "止まったら、まず落ち着いた声で安心させる。そのあと出身など普通の話題に戻すと時間が早く過ぎる。",
+          "userPhraseEn": "Don't worry. It stops sometimes in the wind.",
+          "userPhraseJa": "大丈夫ですよ。風でときどき止まるんです",
+          "phoneticHint": "ドント ウォーリー。イット ストップス サムタイムズ イン ザ ウィンド",
+          "expectedReplies": [
+            { "en": "Oh, good to know. I was a bit nervous.", "ja": "よかった、ちょっと不安だった", "reactionEn": "Totally normal. So, where are you from?", "reactionJa": "よくあることです。ところでどこから来たんですか？" },
+            { "en": "How long does it usually take?", "ja": "いつもどのくらいで動くの？", "reactionEn": "Usually not long, I think.", "reactionJa": "たいていすぐ動くと思います" },
+            { "en": "At least we have a view!", "ja": "少なくとも景色はいいね！", "reactionEn": "Haha, true! Best seat in the house.", "reactionJa": "はは、確かに！特等席ですね" }
+          ],
+          "isPro": true
+        },
+        {
+          "stepId": "06-local",
+          "phase": "local",
+          "timingLabel": "雪質・コース・ローカル情報（4-7分）",
+          "situationHint": "上が閉まりそうな日は「代わりにどう過ごすか」が盛り上がる。温泉や早めのランチを提案する。",
+          "userPhraseEn": "If the top closes, {onsen} is a good plan B.",
+          "userPhraseJa": "上が閉まったら、{onsen}がいいプランBですよ",
+          "phoneticHint": "イフ ザ トップ クロウジズ、{onsen} イズ ア グッ プラン ビー",
+          "expectedReplies": [
+            { "en": "Good idea. Is it far?", "ja": "いいね。遠い？", "reactionEn": "Not really. I'll show you on the map.", "reactionJa": "それほどでも。地図で見せますね" },
+            { "en": "I'm hoping it reopens later.", "ja": "あとで再開するといいな", "reactionEn": "Me too. You can check the lift status online.", "reactionJa": "ですね。リフトの運行状況はネットで見られますよ" },
+            { "en": "We're heading in for lunch anyway.", "ja": "どうせ早めのランチにするつもり", "reactionEn": "Smart move. Try {food} if you can!", "reactionJa": "いいですね。よければ{food}をぜひ！" }
+          ],
+          "isPro": true
+        },
+        {
+          "stepId": "06-farewell",
+          "phase": "farewell",
+          "timingLabel": "降り際・別れ（7分-）",
+          "situationHint": "悪天候の日の別れは「暖かくして」「気をつけて」。Stay warm は冬の万能フレーズ。",
+          "userPhraseEn": "Stay warm and ride safe!",
+          "userPhraseJa": "暖かくして、気をつけて滑ってくださいね！",
+          "phoneticHint": "ステイ ウォーム アン ライド セイフ！",
+          "expectedReplies": [
+            { "en": "You too! Crazy day, huh?", "ja": "あなたも！すごい日だったね", "reactionEn": "Haha, one to remember!", "reactionJa": "はは、忘れられない日ですね！" },
+            { "en": "Thanks for keeping me calm.", "ja": "落ち着かせてくれてありがとう", "reactionEn": "No problem. Take care!", "reactionJa": "どういたしまして。お気をつけて！" },
+            { "en": "Hope the top opens!", "ja": "上が開くといいね！", "reactionEn": "Fingers crossed! See you.", "reactionJa": "祈ってます！じゃあまた" }
+          ],
+          "isPro": true
+        }
+      ]
+    }
+  ]
+}

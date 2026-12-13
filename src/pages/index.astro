@@ -6,7 +6,8 @@ import CategoryTile from "../components/CategoryTile.astro";
 import Piste from "../components/Piste.astro";
 import Icon from "../components/Icon.astro";
 import { CATEGORIES, QUICK_CHIPS } from "../data/phrases";
-import { GLOSSARY } from "../data/glossary";
+import { SLANG } from "../lib/slang";
+import { AREA_PAGES, areasUrl, scenesUrl } from "../lib/scenes";
 import { getCategory, phraseUrl, searchUrl, todayInfo } from "../lib/phrases";
 import { websiteJsonLd } from "../lib/seo";
 import { audioSrc } from "../lib/audio-src";
@@ -16,7 +17,12 @@ const t = todayInfo();
 const p = t.phrase;
 const c = getCategory(p.cat);
 ---
-<Layout jsonLd={[websiteJsonLd]} bare>
+<Layout
+  jsonLd={[websiteJsonLd]}
+  ogTitle="Liftalk｜ゴンドラで外国人と話せる、スキー・スノボ英会話"
+  ogDescription="リフトで言いたい一言、ゴンドラでの会話の流れ、JAPOWなどのスラングまで。音声付きで今すぐ練習。"
+  bare
+>
   <section class="hero">
     <div class="wrap hero__inner">
       <div class="eyebrow">
@@ -31,9 +37,22 @@ const c = getCategory(p.cat);
         海外の友達とリフトに乗ったとき、<br />言いたいのに出てこない一言、あるよね。<br />
         <strong>だから、リフトークで知っておこう。</strong>
       </p>
-      <SearchBar />
-      <ul class="chips" aria-label="検索の例">
-        {QUICK_CHIPS.map((q) => <li><a class="chip" href={searchUrl(q)}>{q}</a></li>)}
+      {/* Main entrances. Searching is rarely how people start here, so the search box sits lower, under Explore. */}
+      <ul class="hero-cta">
+        <li>
+          <a class="hero-cta__btn hero-cta__btn--main" href={scenesUrl}>
+            <Icon id="c-lift" />
+            <span class="hero-cta__text"><span class="hero-cta__name">ゴンドラ英会話</span><span class="hero-cta__sub">乗ってから降りるまで、4ステップで練習</span></span>
+            <Icon id="i-chevron" class="hero-cta__arrow" />
+          </a>
+        </li>
+        <li>
+          <a class="hero-cta__btn" href="/slang/">
+            <Icon id="i-slang" />
+            <span class="hero-cta__text"><span class="hero-cta__name">スラング辞典</span><span class="hero-cta__sub">JAPOW、Send it…{SLANG.length}語の意味と返し方</span></span>
+            <Icon id="i-chevron" class="hero-cta__arrow" />
+          </a>
+        </li>
       </ul>
     </div>
     <svg class="hero__ridge" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -51,7 +70,7 @@ const c = getCategory(p.cat);
           <span class="ticket__day" lang="en">{t.day}</span>
         </div>
         <div class="ticket__body">
-          <p class="ticket__en" lang="en"><a class="ticket__link" href={phraseUrl(p)}>{p.en}</a></p>
+          <p class="ticket__en" lang="en" translate="no"><a class="ticket__link" href={phraseUrl(p)}>{p.en}</a></p>
           <p class="ticket__ja">{p.ja}</p>
           <div class="ticket__foot">
             <div class="meta">
@@ -80,17 +99,43 @@ const c = getCategory(p.cat);
       <div class="grid grid--cat">
         {CATEGORIES.map((cat) => <CategoryTile category={cat} />)}
       </div>
+      <p class="sub search-sub">キーワードで探す</p>
+      <SearchBar />
+      <ul class="chips" aria-label="検索の例">
+        {QUICK_CHIPS.map((q) => <li><a class="chip" href={searchUrl(q)}>{q}</a></li>)}
+      </ul>
     </section>
 
-    <section class="explore" aria-labelledby="glossary">
-      <h2 class="h2" id="glossary">Glossary</h2>
-      <p class="sub">スラング・専門用語の意味</p>
+    <section class="explore" aria-labelledby="gondola">
+      <h2 class="h2" id="gondola">Gondola Talk</h2>
+      <p class="sub">ゴンドラで外国人と乗り合わせた時の会話の流れ</p>
       <div class="grid grid--cat">
-        <a class="cattile" href="/glossary/">
-          <span class="cattile__icon"><Icon id="i-study" /></span>
+        <a class="cattile" href={scenesUrl}>
+          <span class="cattile__icon"><Icon id="c-lift" /></span>
           <span class="cattile__text">
-            <span class="cattile__name" lang="en">Slang & Terms</span>
-            <span class="cattile__sub">用語集・{GLOSSARY.length} words</span>
+            <span class="cattile__name">ゴンドラ英会話</span>
+            <span class="cattile__sub">乗車から降りるまで4ステップ・音声つき</span>
+          </span>
+        </a>
+        <a class="cattile" href={areasUrl}>
+          <span class="cattile__icon"><Icon id="c-snow" /></span>
+          <span class="cattile__text">
+            <span class="cattile__name">エリア別の英会話</span>
+            <span class="cattile__sub">{AREA_PAGES.map((a) => a.name).join("・")}</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="explore" aria-labelledby="slang">
+      <h2 class="h2" id="slang" lang="en">Slanguage</h2>
+      <p class="sub">外国人が使うゲレンデスラングを即解読</p>
+      <div class="grid grid--cat">
+        <a class="cattile" href="/slang/">
+          <span class="cattile__icon"><Icon id="i-slang" /></span>
+          <span class="cattile__text">
+            <span class="cattile__name">スラング解読辞典</span>
+            <span class="cattile__sub">意味・返し方・音声つき・{SLANG.length} words</span>
           </span>
         </a>
       </div>
@@ -141,3 +186,24 @@ const c = getCategory(p.cat);
     paintFavs();
   }
 </script>
+
+<style>
+  /* Hero entrances: white panels on the sky, large enough to hit with gloves on. */
+  .hero-cta{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  .hero-cta__btn{
+    display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 18px;border-radius:var(--r-lg);
+    background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 12px 30px rgba(8,30,70,.22);
+  }
+  .hero-cta__btn:hover{background:#fff;color:var(--ink)}
+  .hero-cta__btn--main{background:var(--orange);color:#fff}
+  .hero-cta__btn--main:hover{background:var(--orange-dark);color:#fff}
+  .hero-cta__btn :global(svg){flex:none;width:28px;height:28px}
+  .hero-cta__btn :global(.hero-cta__arrow){width:18px;height:18px;margin-left:auto;opacity:.8}
+  .hero-cta__text{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .hero-cta__name{font-family:var(--jp);font-weight:700;font-size:18px;line-height:1.3}
+  .hero-cta__sub{font-family:var(--jp);font-weight:500;font-size:14px;line-height:1.4;opacity:.85}
+  .search-sub{margin-top:28px}
+  @media (min-width:861px){
+    .hero-cta{grid-template-columns:1fr 1fr;max-width:760px}
+  }
+</style>

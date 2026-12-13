@@ -1,7 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 
-export type TabKey = "home" | "study" | "saved";
+export type TabKey = "home" | "slang" | "study" | "saved";
 interface Props {
   active: TabKey;
   variant: "rail" | "tabbar";
@@ -9,7 +9,8 @@ interface Props {
 const { active, variant } = Astro.props;
 
 const TABS: { key: TabKey; label: string; icon: string; href: string }[] = [
-  { key: "home", label: "Search", icon: "i-search", href: "/" },
+  { key: "home", label: "Home", icon: "i-home", href: "/" },
+  { key: "slang", label: "Slang", icon: "i-slang", href: "/slang/" },
   { key: "study", label: "Study", icon: "i-study", href: "/study/" },
   { key: "saved", label: "Saved", icon: "i-star", href: "/saved/" },
 ];

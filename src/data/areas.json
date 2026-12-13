@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "slots": {
+    "food": { "label": "おすすめグルメ", "grammar": "名詞句。try ___ / Have you tried ___ に入る形" },
+    "onsen": { "label": "温泉", "grammar": "単数の名詞句。try ___ / ___ is a good plan B に入る形" },
+    "snow": { "label": "雪の話題", "grammar": "名詞句。fun in ___ に入る形" },
+    "run": { "label": "コースの話題", "grammar": "名詞句。checked out ___ に入る形" }
+  },
+  "defaultAreaId": "general",
+  "areas": [
+    {
+      "areaId": "general",
+      "name": "指定なし（どこでも）",
+      "nameEn": "Anywhere",
+      "isPro": false,
+      "slots": {
+        "food": [
+          { "en": "the local ramen", "ja": "地元のラーメン", "phoneticHint": "ザ ロウカル ラーメン", "note": "どのエリアでも外さない定番" },
+          { "en": "katsu curry", "ja": "カツカレー", "phoneticHint": "カツ カリー", "note": "ゲレンデ食堂の定番メニュー" }
+        ],
+        "onsen": [
+          { "en": "an onsen nearby", "ja": "近くの温泉", "phoneticHint": "アン オンセン ニアバイ", "note": "場所は地図アプリで一緒に探すと会話が続く" }
+        ],
+        "snow": [
+          { "en": "this snow", "ja": "この雪", "phoneticHint": "ディス スノウ", "note": "雪質を問わず使える" },
+          { "en": "the fresh snow", "ja": "新雪", "phoneticHint": "ザ フレッシュ スノウ", "note": "前日〜朝に降った日に" }
+        ],
+        "run": [
+          { "en": "the runs off the top lift", "ja": "一番上のリフトから出るコース", "phoneticHint": "ザ ランズ オフ ザ トップ リフト", "note": "山頂側のコース全般" },
+          { "en": "the tree runs", "ja": "ツリーラン（林間）", "phoneticHint": "ザ トゥリー ランズ", "note": "滑走可能エリアかどうかは各スキー場のルールに従う" }
+        ]
+      }
+    },
+    {
+      "areaId": "niseko",
+      "name": "ニセコ",
+      "nameEn": "Niseko",
+      "isPro": true,
+      "intro": "海外からのスキーヤーが特に多いニセコでは、ゴンドラで英語が聞こえるのが日常です。パウダーやローカルグルメの話題を英語で振れれば、数分の相乗りがぐっと楽しくなります。",
+      "slang": ["japow", "blower", "face-shot", "glades", "first-tracks"],
+      "slots": {
+        "food": [
+          { "en": "soup curry", "ja": "スープカレー", "phoneticHint": "スープ カリー", "note": "北海道名物。辛さを選べる店が多い" },
+          { "en": "Hokkaido milk soft-serve", "ja": "北海道ミルクのソフトクリーム", "phoneticHint": "ホッカイドウ ミルク ソフトサーヴ", "note": "ニセコ町の牧場系ミルクスイーツが有名" }
+        ],
+        "onsen": [
+          { "en": "Goshiki Onsen", "ja": "五色温泉", "phoneticHint": "ゴシキ オンセン", "note": "ニセコアンヌプリ中腹の山の湯。冬のアクセスは事前に確認" },
+          { "en": "an onsen in Hirafu", "ja": "ひらふの温泉", "phoneticHint": "アン オンセン イン ヒラフ", "note": "グラン・ヒラフ周辺に日帰り入浴できる宿が多い" }
+        ],
+        "snow": [
+          { "en": "the Niseko powder", "ja": "ニセコのパウダー", "phoneticHint": "ザ ニセコ パウダー", "note": "海外でも有名な軽い雪" },
+          { "en": "this dry powder", "ja": "このサラサラのパウダー", "phoneticHint": "ディス ドライ パウダー", "note": "dry = 水分が少ない軽い雪" }
+        ],
+        "run": [
+          { "en": "the Hanazono tree runs", "ja": "花園エリアのツリーラン", "phoneticHint": "ザ ハナゾノ トゥリー ランズ", "note": "コース外・ゲート外はニセコルールに従う" },
+          { "en": "the long runs at Grand Hirafu", "ja": "グラン・ヒラフのロングコース", "phoneticHint": "ザ ロング ランズ アット グラン ヒラフ", "note": "ニセコ最大のエリア" }
+        ]
+      }
+    },
+    {
+      "areaId": "hakuba",
+      "name": "白馬",
+      "nameEn": "Hakuba",
+      "isPro": true,
+      "intro": "北アルプスに囲まれた白馬は、欧米やオーストラリアからのスキーヤーにも人気のエリア。景色・雪・信州グルメの話題から話しかけてみましょう。",
+      "slang": ["dumped", "bluebird-day", "bumps", "pillow-line", "apres"],
+      "slots": {
+        "food": [
+          { "en": "Shinshu soba", "ja": "信州そば", "phoneticHint": "シンシュウ ソバ", "note": "長野の名物。冷たいざるそばも人気" },
+          { "en": "oyaki", "ja": "おやき", "phoneticHint": "オヤキ", "note": "長野の郷土おやつ。野沢菜入りが定番" }
+        ],
+        "onsen": [
+          { "en": "Happo Onsen", "ja": "八方温泉", "phoneticHint": "ハッポウ オンセン", "note": "八方尾根のふもと。日帰り湯がある" },
+          { "en": "an onsen in Hakuba village", "ja": "白馬村の温泉", "phoneticHint": "アン オンセン イン ハクバ ヴィレッジ", "note": "村内に日帰り湯が点在" }
+        ],
+        "snow": [
+          { "en": "the Hakuba powder", "ja": "白馬のパウダー", "phoneticHint": "ザ ハクバ パウダー", "note": "大雪の翌朝に" },
+          { "en": "the deep snow up top", "ja": "上のほうの深い雪", "phoneticHint": "ザ ディープ スノウ アップ トップ", "note": "標高で雪質が変わるエリア" }
+        ],
+        "run": [
+          { "en": "the tree runs at Cortina", "ja": "コルチナのツリーラン", "phoneticHint": "ザ トゥリー ランズ アット コルティナ", "note": "白馬コルチナ。パウダーと林間で人気" },
+          { "en": "the views from the top of Happo", "ja": "八方の上からの景色", "phoneticHint": "ザ ヴューズ フロム ザ トップ オヴ ハッポウ", "note": "北アルプスの眺めは外国人に大人気" }
+        ]
+      }
+    },
+    {
+      "areaId": "furano",
+      "name": "富良野",
+      "nameEn": "Furano",
+      "isPro": true,
+      "intro": "北海道の真ん中にある富良野は、冷え込みが生む軽い雪が魅力。ご当地グルメや長いコースの話題が会話のきっかけになります。",
+      "slang": ["japow", "corduroy", "groomers", "untracked", "bluebird-day"],
+      "slots": {
+        "food": [
+          { "en": "Furano omu-curry", "ja": "富良野オムカレー", "phoneticHint": "フラノ オム カリー", "note": "富良野のご当地グルメ" },
+          { "en": "Genghis Khan lamb barbecue", "ja": "ジンギスカン", "phoneticHint": "ジンギス カーン ラム バーベキュー", "note": "北海道名物の羊肉の焼肉" }
+        ],
+        "onsen": [
+          { "en": "Tokachidake Onsen", "ja": "十勝岳温泉", "phoneticHint": "トカチダケ オンセン", "note": "上富良野の山あいの温泉。冬道なので移動は要確認" },
+          { "en": "an onsen in Furano town", "ja": "富良野市内の温泉", "phoneticHint": "アン オンセン イン フラノ タウン", "note": "ホテルの日帰り湯が使いやすい" }
+        ],
+        "snow": [
+          { "en": "the dry Furano powder", "ja": "富良野のサラサラのパウダー", "phoneticHint": "ザ ドライ フラノ パウダー", "note": "内陸で冷え込むので軽い雪になりやすい" },
+          { "en": "the cold, dry snow", "ja": "冷えて乾いた雪", "phoneticHint": "ザ コウルド ドライ スノウ", "note": "晴れた寒い日に" }
+        ],
+        "run": [
+          { "en": "the Kitanomine side", "ja": "北の峰ゾーン", "phoneticHint": "ザ キタノミネ サイド", "note": "富良野スキー場の2エリアのうちの1つ" },
+          { "en": "the long groomers", "ja": "長い圧雪コース", "phoneticHint": "ザ ロング グルーマーズ", "note": "groomer = 圧雪されたコース" }
+        ]
+      }
+    },
+    {
+      "areaId": "zao",
+      "name": "蔵王",
+      "nameEn": "Zao",
+      "isPro": true,
+      "intro": "樹氷（スノーモンスター）で知られる蔵王は、海外からの観光客にも人気。樹氷と温泉街の話題は外国人との会話の鉄板です。",
+      "slang": ["whiteout", "bluebird-day", "bulletproof", "glades", "apres"],
+      "slots": {
+        "food": [
+          { "en": "tama konnyaku", "ja": "玉こんにゃく", "phoneticHint": "タマ コンニャク", "note": "山形名物。醤油で煮た串のこんにゃく" },
+          { "en": "Yamagata beef", "ja": "山形牛", "phoneticHint": "ヤマガタ ビーフ", "note": "ブランド和牛" }
+        ],
+        "onsen": [
+          { "en": "the Kawarayu public bath", "ja": "共同浴場「川原湯」", "phoneticHint": "ザ カワラユ パブリック バス", "note": "蔵王温泉街の共同浴場。強い酸性の硫黄泉" },
+          { "en": "a sulfur onsen in town", "ja": "温泉街の硫黄泉", "phoneticHint": "ア サルファー オンセン イン タウン", "note": "sulfur = 硫黄。においの話題にもなる" }
+        ],
+        "snow": [
+          { "en": "the fresh snow this morning", "ja": "今朝の新雪", "phoneticHint": "ザ フレッシュ スノウ ディス モーニン", "note": "降った翌朝に" },
+          { "en": "the powder up top", "ja": "上のほうのパウダー", "phoneticHint": "ザ パウダー アップ トップ", "note": "山頂付近は風で雪が締まる日もある" }
+        ],
+        "run": [
+          { "en": "the snow monsters up top", "ja": "山頂の樹氷（スノーモンスター）", "phoneticHint": "ザ スノウ モンスターズ アップ トップ", "note": "樹氷は海外で snow monsters と呼ばれる。例年1〜2月が見ごろ" },
+          { "en": "the Juhyo-gen course", "ja": "樹氷原コース", "phoneticHint": "ザ ジュヒョウゲン コース", "note": "樹氷の間を滑る人気コース" }
+        ]
+      }
+    },
+    {
+      "areaId": "nozawa",
+      "name": "野沢温泉",
+      "nameEn": "Nozawa Onsen",
+      "isPro": true,
+      "intro": "外湯めぐりができる温泉村・野沢温泉は、海外からの長期滞在者も多いエリア。外湯や野沢菜の話題で会話が広がります。",
+      "slang": ["dumped", "bumps", "chunder", "apres", "stoked"],
+      "slots": {
+        "food": [
+          { "en": "nozawana pickles", "ja": "野沢菜漬け", "phoneticHint": "ノザワナ ピクルス", "note": "野沢温泉が発祥とされる漬物" },
+          { "en": "onsen eggs", "ja": "温泉たまご", "phoneticHint": "オンセン エッグズ", "note": "温泉の熱で作るとろとろのゆで卵" }
+        ],
+        "onsen": [
+          { "en": "the Oyu bath", "ja": "大湯（外湯）", "phoneticHint": "ジ オオユ バス", "note": "村のシンボルの外湯。お湯がかなり熱い" },
+          { "en": "a free soto-yu bath", "ja": "無料の外湯", "phoneticHint": "ア フリー ソトユ バス", "note": "村内の外湯は寄付制で無料。地元のルールを守って入る" }
+        ],
+        "snow": [
+          { "en": "the deep Nozawa snow", "ja": "野沢の深い雪", "phoneticHint": "ザ ディープ ノザワ スノウ", "note": "降雪量の多いエリア" },
+          { "en": "the fresh snow from last night", "ja": "昨夜の新雪", "phoneticHint": "ザ フレッシュ スノウ フロム ラスト ナイト", "note": "夜に降った翌朝に" }
+        ],
+        "run": [
+          { "en": "the Skyline course", "ja": "スカイラインコース", "phoneticHint": "ザ スカイライン コース", "note": "山頂から続く眺めのいいロングコース" },
+          { "en": "the Schneider course", "ja": "シュナイダーコース", "phoneticHint": "ザ シュナイダー コース", "note": "急斜面とコブで有名な上級コース" }
+        ]
+      }
+    }
+  ]
+}

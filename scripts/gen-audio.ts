@@ -9,8 +9,10 @@ import { mkdir, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PHRASES } from "../src/data/phrases.ts";
-import { GLOSSARY } from "../src/data/glossary.ts";
+import { RESCUE as SLANG_RESCUE, SLANG } from "../src/lib/slang.ts";
+import { speakText } from "../src/lib/slang-text.ts";
 import { audioPath } from "../src/lib/audio.ts";
+import { speakableTexts } from "../src/lib/scenes.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(ROOT, "public");
@@ -25,7 +27,7 @@ const VOICES: Record<string, { languageCode: string; name: string }> = {
 // Slightly slower than normal so learners can catch each word (matches the old speechSynthesis rate).
 const SPEAKING_RATE = 0.9;
 
-// Every text a Listen button can play: phrase English + Chinese, glossary terms.
+// Every text a Listen button can play: phrase English + Chinese, slang terms/examples/replies, scene/rescue lines (every area variant), area words.
 const items = new Map<string, { text: string; lang: string }>();
 const add = (text: string, lang: string) => {
   const path = audioPath(text, lang);
@@ -37,7 +39,13 @@ for (const p of PHRASES) {
   add(p.en, "en-US");
   add(p.zh, "zh-CN");
 }
-for (const g of GLOSSARY) add(g.term, "en-US");
+for (const s of SLANG) {
+  add(speakText(s.term), "en-US");
+  add(s.exampleEn, "en-US");
+  add(s.replyEn, "en-US");
+}
+add(SLANG_RESCUE.phraseEn, "en-US");
+for (const t of speakableTexts()) add(t, "en-US");
 
 const exists = (f: string) => stat(f).then(() => true, () => false);
 const fileOf = (path: string) => join(PUBLIC, path);

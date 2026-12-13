@@ -1,0 +1,89 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import BackButton from "../../components/BackButton.astro";
+import SceneStep from "../../components/SceneStep.astro";
+import Icon from "../../components/Icon.astro";
+import { AREA_PAGES, DEFAULT_AREA_ID, PRACTICE_SCENES, areaUrl, getArea, resolveStep, sceneUrl, scenesUrl, type Scene } from "../../lib/scenes";
+import { slangInScene, slangUrl } from "../../lib/slang";
+import { breadcrumbs } from "../../lib/seo";
+import "../../styles/scenes.css";
+
+export const getStaticPaths = (() =>
+  PRACTICE_SCENES.map((scene, i) => ({
+    params: { slug: scene.slug },
+    props: { scene, next: PRACTICE_SCENES[i + 1] },
+  }))) satisfies GetStaticPaths;
+
+const { scene, next } = Astro.props as { scene: Scene; next?: Scene };
+// Static for now: every page uses the area-neutral wording; the area picker comes later.
+const area = getArea(DEFAULT_AREA_ID);
+const steps = scene.steps.map((s) => resolveStep(s, area));
+const slang = slangInScene(scene);
+---
+<Layout
+  title={scene.seoTitle}
+  description={`${scene.summary}乗車直後の “${steps[0].userPhraseEn}” から降り際まで、4ステップの英語フレーズと相手の返しへの答え方を音声付きで練習。`}
+  ogTitle={`${scene.title}。最初の一言は “${steps[0].userPhraseEn}”`}
+  ogDescription={`${scene.summary}ゴンドラの数分間を英語で乗り切る4ステップ。`}
+  width="narrow"
+  jsonLd={[breadcrumbs([{ name: "ゴンドラ英会話", path: scenesUrl }, { name: scene.title, path: sceneUrl(scene) }])]}
+>
+  <BackButton href={scenesUrl} />
+  <header class="banner">
+    <h1 class="banner__title">
+      <span class="banner__name">{scene.title}</span>
+      <span class="banner__ja" lang="en">Scene {scene.sceneId} · {scene.titleEn}</span>
+    </h1>
+    <p class="banner__lede">{scene.summary}</p>
+  </header>
+
+  <nav class="step-jump" aria-label="ステップに移動">
+    <ol>
+      {steps.map((s, i) => <li><a href={`#${s.phase}`}><span aria-hidden="true">{i + 1}</span>{s.timingLabel}</a></li>)}
+    </ol>
+  </nav>
+
+  <ol class="steps">
+    {steps.map((s, i) => <SceneStep step={s} no={i + 1} area={area} />)}
+  </ol>
+
+  {slang.length > 0 && (
+    <section aria-labelledby="slang-here">
+      <h2 class="h3" id="slang-here">この会話に出てくるスラング</h2>
+      <ul class="list">
+        {slang.map((t) => (
+          <li>
+            <a class="row" href={slangUrl(t)}>
+              <span class="row__text"><span class="row__en" lang="en" translate="no">{t.term}</span><span class="row__ja">{t.meaningJa}</span></span>
+              <Icon id="i-chevron" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section aria-labelledby="by-area">
+    <h2 class="h3" id="by-area">エリア別のローカル英会話</h2>
+    <p class="scene-note">ステップ3の話題を、滑っているエリアのグルメ・温泉・コースに置き換えたフレーズです。</p>
+    <ul class="chips">
+      {AREA_PAGES.map((a) => <li><a class="chip" href={areaUrl(a)}>{a.name}</a></li>)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="more-scenes">
+    <h2 class="h3" id="more-scenes">{next ? "次のシーン" : "ほかのシーン"}</h2>
+    <ul class="list">
+      <li>
+        <a class="row" href={next ? sceneUrl(next) : scenesUrl}>
+          <span class="row__text">
+            <span class="scene-row__title">{next ? next.title : "シーン一覧に戻る"}</span>
+            {next && <span class="row__ja" lang="en">{next.titleEn}</span>}
+          </span>
+          <Icon id="i-chevron" />
+        </a>
+      </li>
+    </ul>
+  </section>
+</Layout>

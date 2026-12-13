@@ -29,7 +29,7 @@ const list = phrasesIn(c.id);
     {list.map((p) => (
       <li class="row row--lg">
         <span class="row__text">
-          <a class="row__link row__en" href={phraseUrl(p)} lang="en">{p.en}</a>
+          <a class="row__link row__en" href={phraseUrl(p)} lang="en" translate="no">{p.en}</a>
           <span class="row__ja">{p.ja}</span>
         </span>
         <SpeakButton text={p.en} size="lg" />
