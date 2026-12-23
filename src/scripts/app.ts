@@ -1,5 +1,5 @@
 /* Site-wide behaviour: listen, save, back, toast. Everything else is plain HTML. */
-import { FAVS_EVENT, getFavs, getShowZh, setFavs, setShowZh } from "../lib/favs";
+import { FAVS_EVENT, getFavs, getShowZh, getSlangFavs, setFavs, setShowZh, setSlangFavs } from "../lib/favs";
 
 // Apply stylesheets that were preloaded without blocking render (see Layout.astro).
 document.querySelectorAll<HTMLLinkElement>("link[data-async-css]").forEach((l) => (l.rel = "stylesheet"));
@@ -107,7 +107,7 @@ function speak(text: string, lang = "en-US", useDefaultVoice = false) {
     synth.speak(u);
   }
   setTimeout(() => log(`+500ms speaking=${synth.speaking} pending=${synth.pending}`), 500);
-  toast("Playing…");
+  // No "playing" toast: the live region would be read out over the phrase itself. Only failures are announced.
 }
 
 // One shared element: a new tap replaces whatever is playing.
@@ -121,10 +121,7 @@ function listen(text: string, lang: string | undefined, src: string | undefined)
   player.src = src;
   player
     .play()
-    .then(() => {
-      log(`audio ${src}`);
-      toast("Playing…");
-    })
+    .then(() => log(`audio ${src}`))
     .catch((err: DOMException) => {
       // AbortError = a newer tap replaced this one; nothing to do.
       if (err.name === "AbortError") return;
@@ -134,28 +131,45 @@ function listen(text: string, lang: string | undefined, src: string | undefined)
     });
 }
 
+function paintStar(btn: HTMLButtonElement, on: boolean) {
+  btn.setAttribute("aria-pressed", String(on));
+  btn.textContent = on ? "★" : "☆";
+}
+
+/** Phrase stars ([data-fav], numeric ids) and slang stars ([data-slang-fav], string ids) on the whole page. */
 export function paintFavs() {
   const favs = getFavs();
-  document.querySelectorAll<HTMLButtonElement>("[data-fav]").forEach((btn) => {
-    const on = favs.includes(Number(btn.dataset.fav));
-    btn.setAttribute("aria-pressed", String(on));
-    btn.textContent = on ? "★" : "☆";
-  });
+  document.querySelectorAll<HTMLButtonElement>("[data-fav]").forEach((btn) => paintStar(btn, favs.includes(Number(btn.dataset.fav))));
+  const slangFavs = getSlangFavs();
+  document.querySelectorAll<HTMLButtonElement>("[data-slang-fav]").forEach((btn) => paintStar(btn, slangFavs.includes(btn.dataset.slangFav!)));
+}
+
+/** Adds the id if missing, removes it if present; returns whether it is saved now. */
+function toggleIn<T>(list: T[], id: T): boolean {
+  const i = list.indexOf(id);
+  if (i > -1) list.splice(i, 1);
+  else list.push(id);
+  return i === -1;
+}
+
+function afterToggle(saved: boolean) {
+  toast(saved ? "保存しました" : "保存を外しました");
+  paintFavs();
+  document.dispatchEvent(new CustomEvent(FAVS_EVENT));
 }
 
 function toggleFav(id: number) {
   const favs = getFavs();
-  const i = favs.indexOf(id);
-  if (i > -1) {
-    favs.splice(i, 1);
-    toast("Removed");
-  } else {
-    favs.push(id);
-    toast("Saved");
-  }
+  const saved = toggleIn(favs, id);
   setFavs(favs);
-  paintFavs();
-  document.dispatchEvent(new CustomEvent(FAVS_EVENT));
+  afterToggle(saved);
+}
+
+function toggleSlangFav(id: string) {
+  const favs = getSlangFavs();
+  const saved = toggleIn(favs, id);
+  setSlangFavs(favs);
+  afterToggle(saved);
 }
 
 document.addEventListener("click", (e) => {
@@ -165,9 +179,12 @@ document.addEventListener("click", (e) => {
     listen(el.dataset.speak!, el.dataset.speakLang, el.dataset.audio);
   } else if ((el = target.closest<HTMLElement>("[data-fav]"))) {
     toggleFav(Number(el.dataset.fav));
+  } else if ((el = target.closest<HTMLElement>("[data-slang-fav]"))) {
+    toggleSlangFav(el.dataset.slangFav!);
   } else if (target.closest("[data-back]")) {
     // Go back when we came from this site; otherwise follow the link to home.
-    if (document.referrer.startsWith(location.origin) && history.length > 1) {
+    // Compare origins exactly: a prefix match would also accept e.g. liftalk.pages.dev.example.com.
+    if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
       e.preventDefault();
       history.back();
     }

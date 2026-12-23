@@ -10,16 +10,18 @@ import { PHRASES } from "../data/phrases";
     <BackButton />
     <SearchBar small />
   </div>
-  <div class="result-head" aria-live="polite">
+  <div class="result-head">
     <h1 class="result-head__q" id="resultQ">フレーズ検索</h1>
-    <span class="result-head__n" id="resultN"></span>
+    <span class="result-head__n" id="resultN" lang="en"></span>
   </div>
+  {/* Only the count is announced, once typing pauses — not the whole heading on every keystroke. */}
+  <p class="sr-only" role="status" id="resultStatus"></p>
   <!-- Every phrase is pre-rendered; the script below only toggles `hidden`. -->
   <div class="grid" id="results">
     {PHRASES.map((p) => <PhraseCard phrase={p} action="speak" as="h2" hidden />)}
   </div>
   <div class="empty" id="empty" hidden>
-    <p class="empty__title">No phrase yet.</p>
+    <p class="empty__title" lang="en">No phrase yet.</p>
     <p class="empty__body">別の言い方で試してみて。<br />例：「ボックス」「powder」「膝」</p>
   </div>
 </Layout>
@@ -32,15 +34,21 @@ import { PHRASES } from "../data/phrases";
   const qEl = document.getElementById("resultQ")!;
   const nEl = document.getElementById("resultN")!;
   const empty = document.getElementById("empty")!;
+  const status = document.getElementById("resultStatus")!;
   const cards = document.querySelectorAll<HTMLElement>("#results .card");
 
   function show(q: string) {
     const ids = new Set(searchPhrases(q).map((p) => p.id));
     cards.forEach((el) => (el.hidden = !ids.has(Number(el.dataset.id))));
     qEl.textContent = `「${q}」`;
-    nEl.textContent = `${ids.size} phrases`;
+    nEl.textContent = `${ids.size} ${ids.size === 1 ? "phrase" : "phrases"}`;
     empty.hidden = ids.size > 0;
     document.title = `「${q}」の検索結果 | Liftalk`;
+  }
+  let announceTimer: number | undefined;
+  function announce(q: string, n: number) {
+    clearTimeout(announceTimer);
+    announceTimer = window.setTimeout(() => (status.textContent = `「${q}」${n}件`), 500);
   }
 
   const initial = new URLSearchParams(location.search).get("q")?.trim() ?? "";
@@ -57,6 +65,7 @@ import { PHRASES } from "../data/phrases";
       if (!q) return;
       history.replaceState(null, "", searchUrl(q));
       show(q);
+      announce(q, cards.length - document.querySelectorAll("#results .card[hidden]").length);
     }, 180);
   });
   form.addEventListener("submit", (e) => {

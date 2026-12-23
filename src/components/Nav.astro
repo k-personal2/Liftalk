@@ -19,6 +19,6 @@ const cls = variant === "rail" ? "navbtn" : "tabbtn";
 {TABS.map((t) => (
   <a class={cls} href={t.href} aria-current={t.key === active ? "page" : undefined}>
     <Icon id={t.icon} />
-    <span>{t.label}</span>
+    <span lang="en">{t.label}</span>
   </a>
 ))}

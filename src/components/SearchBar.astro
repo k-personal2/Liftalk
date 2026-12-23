@@ -19,7 +19,7 @@ const { value = "", small = false } = Astro.props;
     aria-label="フレーズを検索"
   />
   {small ? (
-    <a class="searchbar__clear" href="/" aria-label="クリア"><Icon id="i-close" /></a>
+    <a class="searchbar__clear" href="/" aria-label="検索をやめてトップへ"><Icon id="i-close" /></a>
   ) : (
     <button class="searchbar__go" type="submit" aria-label="検索"><Icon id="i-search" /></button>
   )}

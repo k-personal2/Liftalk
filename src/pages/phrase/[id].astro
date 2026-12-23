@@ -6,7 +6,8 @@ import Icon from "../../components/Icon.astro";
 import SpeakButton from "../../components/SpeakButton.astro";
 import Piste from "../../components/Piste.astro";
 import { PHRASES, type Phrase } from "../../data/phrases";
-import { categoryUrl, getCategory, phrasesIn, phraseUrl, zhRuby } from "../../lib/phrases";
+import { categoryUrl, getCategory, isIndexable, phrasesIn, phraseUrl, zhRuby } from "../../lib/phrases";
+import { scenesUrl } from "../../lib/scenes";
 import { slangUrl, termsIn } from "../../lib/slang";
 import { breadcrumbs } from "../../lib/seo";
 import { audioSrc } from "../../lib/audio-src";
@@ -16,14 +17,20 @@ export const getStaticPaths = (() =>
 
 const { phrase: p } = Astro.props as { phrase: Phrase };
 const c = getCategory(p.cat);
-const related = phrasesIn(p.cat).filter((x) => x.id !== p.id).slice(0, 3);
+// The next phrases in the same category (wrapping round), not always its first three: every phrase page then gets
+// links from its neighbours, instead of a few phrases collecting links from the whole category.
+const siblings = phrasesIn(p.cat);
+const at = siblings.findIndex((x) => x.id === p.id);
+const related = [1, 2, 3].map((k) => siblings[(at + k) % siblings.length]).filter((x, i, all) => x.id !== p.id && all.indexOf(x) === i);
 const terms = termsIn(p);
 const ruby = zhRuby(p);
+const d = p.detail;
 ---
 <Layout
   title={`「${p.ja}」は英語で “${p.en}”`}
-  description={`「${p.ja}」を英語で言うと “${p.en}”。中国語では「${p.zh.replace(/[。！？]$/, "")}」。${p.note}スノーボード・スキーで使える英会話フレーズ。`}
+  description={`「${p.ja}」を英語で言うと “${p.en}”。${p.note}スノーボード・スキーで使える英会話フレーズ。`}
   width="narrow"
+  noindex={!isIndexable(p)}
   jsonLd={[breadcrumbs([{ name: c.ja, path: categoryUrl(c) }, { name: p.ja, path: phraseUrl(p) }])]}
 >
   <BackButton />
@@ -34,16 +41,47 @@ const ruby = zhRuby(p);
   <h1 class="detail__en" lang="en" translate="no">{p.en}</h1>
   <p class="detail__ja">{p.ja}</p>
   <div class="actions">
-    <button class="btn-primary" type="button" data-speak={p.en} data-audio={audioSrc(p.en)}><Icon id="i-speak" /> Listen</button>
+    <button class="btn-primary" type="button" data-speak={p.en} data-audio={audioSrc(p.en)}><Icon id="i-speak" /> <span lang="en">Listen</span></button>
     <button class="btn-fav" type="button" data-fav={p.id} aria-pressed="false" aria-label={`Save: ${p.en}`}>☆</button>
   </div>
   <section class="note" aria-labelledby="when">
     <h2 class="note__label" id="when">使うとき</h2>
     <p class="note__body">{p.note}</p>
+    {d && <p class="note__body note__more">{d.scene}</p>}
   </section>
+  {d && (
+    <section aria-labelledby="dialog">
+      <h2 class="h3" id="dialog">やりとりの例</h2>
+      <ul class="list">
+        {d.dialog.map((l) => (
+          <li class="row dialog-line">
+            <span class="dialog-line__who">{l.who === "you" ? "あなた" : "相手"}</span>
+            <span class="row__text"><span class="row__en" lang="en" translate="no">{l.en}</span><span class="row__ja">{l.ja}</span></span>
+            <SpeakButton text={l.en} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {d?.similar && d.similar.length > 0 && (
+    <section aria-labelledby="similar">
+      <h2 class="h3" id="similar">似た言い方との違い</h2>
+      <ul class="list">
+        {d.similar.map((x) => (
+          <li class="row">
+            <span class="row__text">
+              <span class="row__en" lang="en" translate="no">{x.en}</span>
+              <span class="row__ja">{x.ja}</span>
+              <span class="row__note">{x.diff}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
   {/* Opt-in: hidden by default so English learners aren't distracted; app.ts remembers the choice across pages. */}
   <details class="zh" data-zh>
-    <summary class="zh__summary"><h2 class="zh__label">中国語でも見る<span class="zh__label-sub" lang="zh-CN">中文</span></h2></summary>
+    <summary class="zh__summary"><span class="zh__label">中国語でも見る<span class="zh__label-sub" lang="zh-CN">中文</span></span></summary>
     <div class="zh__body">
       <p class="zh__text" lang="zh-CN">
         {/* Ruby is for the eyes; screen readers get the plain sentence once instead of character-by-character. */}
@@ -55,7 +93,7 @@ const ruby = zhRuby(p);
   </details>
   {terms.length > 0 && (
     <section aria-labelledby="terms">
-      <h2 class="h3" id="terms">Slang in this phrase</h2>
+      <h2 class="h3" id="terms" lang="en">Slang in this phrase</h2>
       <ul class="list">
         {terms.map((g) => (
           <li>
@@ -70,7 +108,7 @@ const ruby = zhRuby(p);
   )}
   {related.length > 0 && (
     <section aria-labelledby="related">
-      <h2 class="h3" id="related">Also useful</h2>
+      <h2 class="h3" id="related" lang="en">Also useful</h2>
       <ul class="list">
         {related.map((r) => (
           <li>
@@ -83,4 +121,22 @@ const ruby = zhRuby(p);
       </ul>
     </section>
   )}
+  {/* From a single phrase to the core practice: the whole gondola conversation, step by step. */}
+  <section aria-labelledby="practice">
+    <h2 class="h3" id="practice">会話の流れで練習する</h2>
+    <a class="row" href={scenesUrl}>
+      <span class="row__text"><span class="row__en">ゴンドラ英会話</span><span class="row__ja">外国人と乗り合わせた時の会話を、乗車から降りるまで4ステップ・音声つきで</span></span>
+      <Icon id="i-chevron" />
+    </a>
+  </section>
 </Layout>
+
+<style>
+  .note__more{margin-top:12px}
+  .dialog-line{justify-content:flex-start}
+  .dialog-line .row__text{flex:1}
+  .dialog-line__who{
+    flex:none;align-self:flex-start;padding:5px 9px;border-radius:999px;background:var(--ice);color:var(--ink-2);
+    font-family:var(--jp);font-weight:700;font-size:14px;line-height:1.2;white-space:nowrap;
+  }
+</style>

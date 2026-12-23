@@ -1,5 +1,22 @@
 import { CATEGORIES, PHRASES, type Category, type Phrase } from "../data/phrases";
 
+/** Minimum `detail` for a phrase page to be indexed. Anything shorter fails the build instead of silently staying noindex. */
+export const PHRASE_DETAIL_MIN = { sceneChars: 60, dialogLines: 2 };
+
+for (const p of PHRASES) {
+  const d = p.detail;
+  if (!d) continue;
+  const problems = [
+    [...d.scene].length < PHRASE_DETAIL_MIN.sceneChars && `scene は${PHRASE_DETAIL_MIN.sceneChars}字以上`,
+    d.dialog.length < PHRASE_DETAIL_MIN.dialogLines && `dialog は${PHRASE_DETAIL_MIN.dialogLines}行以上`,
+    !d.dialog.some((l) => l.who === "them") && "dialog に相手（them）の行が必要",
+  ].filter(Boolean);
+  if (problems.length) throw new Error(`Phrase ${p.id} の detail が足りません: ${problems.join("、")}`);
+}
+
+/** Phrase pages are indexed (and in the sitemap) only once they carry a `detail`; the thin ones stay noindex. */
+export const isIndexable = (p: Pick<Phrase, "detail">): boolean => p.detail !== undefined;
+
 export const getCategory = (id: string): Category =>
   CATEGORIES.find((c) => c.id === id) ?? CATEGORIES[0];
 

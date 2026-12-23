@@ -50,7 +50,7 @@ const faq: FaqItem[] = [
     <h2 class="rescue__label" id="rescue-title">{RESCUE.title}</h2>
     <p class="rescue__en" lang="en" translate="no">{RESCUE.phraseEn}</p>
     <p class="rescue__ja">{RESCUE.phraseJa}</p>
-    <button class="btn-listen-sm" type="button" data-speak={RESCUE.phraseEn} data-audio={audioSrc(RESCUE.phraseEn)}><Icon id="i-speak" /> Listen</button>
+    <button class="btn-listen-sm" type="button" data-speak={RESCUE.phraseEn} data-audio={audioSrc(RESCUE.phraseEn)}><Icon id="i-speak" /> <span lang="en">Listen</span></button>
     <p class="rescue__note">{RESCUE.note}</p>
   </section>
 
@@ -87,7 +87,7 @@ const faq: FaqItem[] = [
     {SLANG.map((s) => <SlangCard slang={s} />)}
   </div>
   <div class="empty" id="slangEmpty" hidden>
-    <p class="empty__title" id="slangEmptyTitle">No slang found.</p>
+    <p class="empty__title" id="slangEmptyTitle" lang="en">No slang found.</p>
     <p class="empty__body" id="slangEmptyBody"></p>
   </div>
 
@@ -111,8 +111,8 @@ const faq: FaqItem[] = [
 
 <script>
   import { fold } from "../lib/slang-text";
-  import { getSlangFavs, setSlangFavs } from "../lib/favs";
-  import { toast } from "../scripts/app";
+  import { FAVS_EVENT, getSlangFavs } from "../lib/favs";
+  import { paintFavs } from "../scripts/app";
 
   const form = document.getElementById("slangFilter") as HTMLFormElement;
   const input = form.elements.namedItem("q") as HTMLInputElement;
@@ -167,29 +167,14 @@ const faq: FaqItem[] = [
     history.replaceState(null, "", `${location.pathname}${qs ? `?${qs}` : ""}${location.hash}`);
   }
 
-  function paintFavs() {
-    const favs = getSlangFavs();
-    list.querySelectorAll<HTMLButtonElement>("[data-slang-fav]").forEach((btn) => {
-      const on = favs.includes(btn.dataset.slangFav!);
-      btn.setAttribute("aria-pressed", String(on));
-      btn.textContent = on ? "★" : "☆";
-    });
-    favN.textContent = favs.length ? ` ${favs.length}` : "";
+  // The stars themselves are toggled and painted by app.ts (shared with /saved/ and the term pages); this page only
+  // keeps the "★保存" count in step. It doesn't re-filter on a toggle: under "★保存" the card would vanish with the
+  // focused button in it, and a second tap could no longer undo the removal. The list catches up on the next filter change.
+  function paintCount() {
+    const n = getSlangFavs().length;
+    favN.textContent = n ? ` ${n}` : "";
   }
-
-  list.addEventListener("click", (e) => {
-    const btn = (e.target as Element).closest<HTMLButtonElement>("[data-slang-fav]");
-    if (!btn) return;
-    const id = btn.dataset.slangFav!;
-    const favs = getSlangFavs();
-    const i = favs.indexOf(id);
-    if (i > -1) favs.splice(i, 1);
-    else favs.push(id);
-    setSlangFavs(favs);
-    toast(i > -1 ? "Removed" : "Saved");
-    paintFavs();
-    if (favOnly.checked) apply();
-  });
+  document.addEventListener(FAVS_EVENT, paintCount);
 
   input.addEventListener("input", apply);
   form.addEventListener("change", apply);
@@ -202,12 +187,13 @@ const faq: FaqItem[] = [
   input.value = params.get("q") ?? "";
   const cat = params.get("cat");
   if (cat && [...cats].some((r) => (r as HTMLInputElement).value === cat)) cats.value = cat;
-  paintFavs();
+  paintCount();
   if (location.search) apply();
   // Coming back via the back button restores the page from cache: storage may have changed on another page.
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) {
       paintFavs();
+      paintCount();
       apply();
     }
   });

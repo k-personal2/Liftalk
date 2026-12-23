@@ -84,7 +84,7 @@ const c = getCategory(p.cat);
               <span class="meta__cat" lang="en">{c.name}</span>
             </div>
             <div class="ticket__actions">
-              <button class="btn-listen-sm" type="button" data-speak={p.en} data-audio={audioSrc(p.en)}><Icon id="i-speak" /> Listen</button>
+              <button class="btn-listen-sm" type="button" data-speak={p.en} data-audio={audioSrc(p.en)}><Icon id="i-speak" /> <span lang="en">Listen</span></button>
               <button class="favbtn" type="button" data-fav={p.id} aria-pressed="false" aria-label={`Save: ${p.en}`}>☆</button>
             </div>
           </div>
@@ -93,19 +93,19 @@ const c = getCategory(p.cat);
     </section>
 
     <section aria-labelledby="more">
-      <div class="section-head"><h2 class="h2" id="more">More for today</h2></div>
+      <div class="section-head"><h2 class="h2" id="more" lang="en">More for today</h2></div>
       <div class="grid" id="moreGrid">
         {t.more.map((m) => <PhraseCard phrase={m} />)}
       </div>
     </section>
 
     <section class="explore" aria-labelledby="explore">
-      <h2 class="h2" id="explore">Explore</h2>
+      <h2 class="h2" id="explore" lang="en">Explore</h2>
       <p class="sub">シーンから探す</p>
       <div class="grid grid--cat">
         {CATEGORIES.map((cat) => <CategoryTile category={cat} />)}
       </div>
-      <p class="sub search-sub">キーワードで探す</p>
+      <label class="sub search-sub" for="q">キーワードで探す</label>
       <SearchBar />
       <ul class="chips" aria-label="検索の例">
         {QUICK_CHIPS.map((q) => <li><a class="chip" href={searchUrl(q)}>{q}</a></li>)}
@@ -113,7 +113,7 @@ const c = getCategory(p.cat);
     </section>
 
     <section class="explore" aria-labelledby="gondola">
-      <h2 class="h2" id="gondola">Gondola Talk</h2>
+      <h2 class="h2" id="gondola" lang="en">Gondola Talk</h2>
       <p class="sub">ゴンドラで外国人と乗り合わせた時の会話の流れ</p>
       <div class="grid grid--cat">
         <a class="cattile" href={scenesUrl}>
@@ -201,17 +201,17 @@ const c = getCategory(p.cat);
     background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 12px 30px rgba(8,30,70,.22);
   }
   .hero-cta__btn:hover{background:#fff;color:var(--ink)}
-  .hero-cta__btn--main{background:var(--orange);color:#fff}
-  .hero-cta__btn--main:hover{background:var(--orange-dark);color:#fff}
+  .hero-cta__btn--main{background:var(--orange-btn);color:#fff}
+  .hero-cta__btn--main:hover{background:var(--orange-btn-hover);color:#fff}
   .hero-cta__btn :global(svg){flex:none;width:28px;height:28px}
   .hero-cta__btn :global(.hero-cta__arrow){width:18px;height:18px;margin-left:auto;opacity:.8}
   .hero-cta__text{display:flex;flex-direction:column;gap:4px;min-width:0}
   .hero-cta__name{font-family:var(--jp);font-weight:700;font-size:18px;line-height:1.3}
-  .hero-cta__sub{font-family:var(--jp);font-weight:500;font-size:14px;line-height:1.4;opacity:.85}
+  .hero-cta__sub{font-family:var(--jp);font-weight:500;font-size:14px;line-height:1.5}
   .hero-areas{margin-top:18px}
-  .hero-areas__label{margin:0;font-family:var(--jp);font-weight:700;font-size:14px;line-height:1.4;color:#D6E6F7}
+  .hero-areas__label{margin:0;font-family:var(--jp);font-weight:700;font-size:16px;line-height:1.5;color:#fff}
   .hero-areas .chips{margin-top:8px}
-  .search-sub{margin-top:28px}
+  .search-sub{display:block;margin-top:28px}
   @media (min-width:861px){
     .hero-cta{grid-template-columns:1fr 1fr;max-width:760px}
   }
