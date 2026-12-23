@@ -23,6 +23,19 @@ export interface Phrase {
   pinyin: string;
   note: string;
   tags: string[];
+  /** Optional: what gives the phrase a page worth its own search result. A phrase with `detail` gets an indexed page
+   *  listed in the sitemap; without it the page is noindex and the phrase is searched via its category page.
+   *  Too-short details fail the build (see PHRASE_DETAIL_MIN in src/lib/phrases.ts). */
+  detail?: PhraseDetail;
+}
+
+export interface PhraseDetail {
+  /** どこで・誰に・どんなときに言うか、言い方のコツ（2〜3文）。 */
+  scene: string;
+  /** 前後のやりとりの例。相手（them）とあなた（you）で1往復以上。 */
+  dialog: { who: "you" | "them"; en: string; ja: string }[];
+  /** 似た言い方と、その違い（任意）。 */
+  similar?: { en: string; ja: string; diff: string }[];
 }
 
 export const CATEGORIES: Category[] = [

@@ -3,6 +3,7 @@
   "short_name": "Liftalk",
   "description": "スキー・スノボで使える英会話フレーズ",
   "lang": "ja",
+  "id": "/",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F4F8FB",

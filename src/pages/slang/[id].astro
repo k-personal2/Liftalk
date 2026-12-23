@@ -53,6 +53,8 @@ const qReply = `「${s.term}」と言われたら何て返す？`;
   <div class="slang-page__read">
     <p class="slang-page__kana">読み方：{s.phonetic}</p>
     <SpeakButton text={speakText(s.term)} size="lg" />
+    {/* Same star as on /slang/: app.ts toggles it, and saved terms show up on /saved/. */}
+    <button class="favbtn" type="button" data-slang-fav={s.id} aria-pressed="false" aria-label={`Save: ${s.term}`}>☆</button>
   </div>
 
   <section class="slang-page__sec" aria-labelledby="meaning">

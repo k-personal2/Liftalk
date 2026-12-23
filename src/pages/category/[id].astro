@@ -14,7 +14,7 @@ const { category: c } = Astro.props as { category: Category };
 const list = phrasesIn(c.id);
 ---
 <Layout
-  title={`${c.name}（${c.ja}）の英語フレーズ`}
+  title={`「${c.ja}」の英語フレーズ${list.length}選（${c.name}）`}
   description={`スキー・スノボの「${c.ja}」シーンで使える英語フレーズ${list.length}選。${list.slice(0, 3).map((p) => p.en).join(" / ")} など。`}
   jsonLd={[breadcrumbs([{ name: c.ja, path: categoryUrl(c) }])]}
 >
@@ -25,12 +25,16 @@ const list = phrasesIn(c.id);
       <span class="banner__ja">{c.ja}</span>
     </h1>
   </header>
+  <p class="lede">スキー・スノボの「{c.ja}」シーンで使う英語フレーズ{list.length}個。それぞれ使う場面のひとことつき。スピーカーのボタンで発音を聞けます。</p>
   <ul class="list">
     {list.map((p) => (
       <li class="row row--lg">
         <span class="row__text">
           <a class="row__link row__en" href={phraseUrl(p)} lang="en" translate="no">{p.en}</a>
           <span class="row__ja">{p.ja}</span>
+          {/* Phrase pages stay noindex until they get a `detail`, so the usage note lives here too: this list is
+              what search visitors land on. */}
+          <span class="row__note">{p.note}</span>
         </span>
         <SpeakButton text={p.en} size="lg" />
       </li>

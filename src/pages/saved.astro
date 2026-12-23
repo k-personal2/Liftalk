@@ -2,41 +2,69 @@
 import Layout from "../layouts/Layout.astro";
 import PhraseCard from "../components/PhraseCard.astro";
 import { PHRASES } from "../data/phrases";
+import { SLANG, slangUrl } from "../lib/slang";
 ---
 <Layout title="Saved" active="saved" noindex>
   <h1 class="h2" lang="en">Saved</h1>
-  <p class="sub">よく使うフレーズ</p>
-  <div class="grid" id="saved">
-    {PHRASES.map((p) => <PhraseCard phrase={p} as="h2" hidden />)}
-  </div>
+  <p class="sub">保存したフレーズとスラング</p>
+
+  {/* Everything is pre-rendered hidden; the script shows what this device saved, in the order it was saved. */}
+  <section class="saved-sec" aria-labelledby="saved-phrases" id="phraseSec" hidden>
+    <h2 class="h3" id="saved-phrases">フレーズ</h2>
+    <div class="grid" id="saved">
+      {PHRASES.map((p) => <PhraseCard phrase={p} as="h3" hidden />)}
+    </div>
+  </section>
+
+  <section class="saved-sec" aria-labelledby="saved-slang" id="slangSec" hidden>
+    <h2 class="h3" id="saved-slang">スラング</h2>
+    <ul class="list" id="savedSlang">
+      {SLANG.map((s) => (
+        <li class="row" data-id={s.id} hidden>
+          <span class="row__text">
+            <a class="row__link row__en" href={slangUrl(s)} lang="en" translate="no">{s.term}</a>
+            <span class="row__ja">{s.meaningJa}</span>
+          </span>
+          <button class="favbtn" type="button" data-slang-fav={s.id} aria-pressed="false" aria-label={`Save: ${s.term}`}>☆</button>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <div class="empty" id="empty" hidden>
     <p class="empty__glyph" aria-hidden="true">☆</p>
-    <p class="empty__title">Nothing saved yet.</p>
-    <p class="empty__body">カードの☆でいつでも保存できます。</p>
+    <p class="empty__title" lang="en">Nothing saved yet.</p>
+    <p class="empty__body">フレーズやスラングの☆で、いつでも保存できます。</p>
   </div>
 </Layout>
 
 <script>
-  import { FAVS_EVENT, getFavs } from "../lib/favs";
+  import { getFavs, getSlangFavs } from "../lib/favs";
 
-  const grid = document.getElementById("saved")!;
-  const empty = document.getElementById("empty")!;
-  const byId = new Map(
-    [...grid.querySelectorAll<HTMLElement>(".card")].map((el) => [Number(el.dataset.id), el]),
-  );
-
-  function show() {
-    const favs = getFavs().filter((id) => byId.has(id));
-    byId.forEach((el) => (el.hidden = true));
-    // Keep the order in which phrases were saved.
-    favs.forEach((id) => {
-      const el = byId.get(id)!;
+  /** Shows the saved items of one list in saved order; returns how many there are. */
+  function showSaved<K>(container: HTMLElement, items: NodeListOf<HTMLElement>, key: (el: HTMLElement) => K, saved: K[]) {
+    const byKey = new Map([...items].map((el) => [key(el), el]));
+    const ids = saved.filter((id) => byKey.has(id));
+    ids.forEach((id) => {
+      const el = byKey.get(id)!;
       el.hidden = false;
-      grid.append(el);
+      container.append(el);
     });
-    empty.hidden = favs.length > 0;
+    return ids.length;
   }
 
-  show();
-  document.addEventListener(FAVS_EVENT, show);
+  const grid = document.getElementById("saved")!;
+  const slangList = document.getElementById("savedSlang")!;
+  const nPhrases = showSaved(grid, grid.querySelectorAll<HTMLElement>(".card"), (el) => Number(el.dataset.id), getFavs());
+  const nSlang = showSaved(slangList, slangList.querySelectorAll<HTMLElement>(".row"), (el) => el.dataset.id!, getSlangFavs());
+  document.getElementById("phraseSec")!.hidden = nPhrases === 0;
+  document.getElementById("slangSec")!.hidden = nSlang === 0;
+  document.getElementById("empty")!.hidden = nPhrases + nSlang > 0;
+  // Only on load. An unsaved item stays (its star turns to ☆) until the next visit: hiding it would drop keyboard
+  // focus with it, and leaving it lets a second tap undo a mistaken removal.
 </script>
+
+<style>
+  .saved-sec .h3{margin-top:28px}
+  .row .favbtn{position:relative;z-index:1;margin:0}
+</style>

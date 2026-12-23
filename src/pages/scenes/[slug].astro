@@ -31,10 +31,12 @@ const slang = slangInScene(scene);
 >
   <BackButton href={scenesUrl} />
   <header class="banner">
+    {/* The h1 says the situation in the words people search with (same as <title>); the short scene name sits under it. */}
     <h1 class="banner__title">
-      <span class="banner__name">{scene.title}</span>
-      <span class="banner__ja" lang="en">Scene {scene.sceneId} · {scene.titleEn}</span>
+      <span class="banner__name">{scene.seoTitle}</span>
+      <span class="banner__ja">{scene.title}</span>
     </h1>
+    <p class="banner__ja banner__en" lang="en">Scene {scene.sceneId} · {scene.titleEn}</p>
     <p class="banner__lede">{scene.summary}</p>
   </header>
 
