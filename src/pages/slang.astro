@@ -112,7 +112,8 @@ const faq: FaqItem[] = [
 <script>
   import { fold } from "../lib/slang-text";
   import { FAVS_EVENT, getSlangFavs } from "../lib/favs";
-  import { paintFavs } from "../scripts/app";
+  import { paintFavs } from "../scripts/favs-ui";
+  import { createAnnouncer } from "../scripts/announce";
 
   const form = document.getElementById("slangFilter") as HTMLFormElement;
   const input = form.elements.namedItem("q") as HTMLInputElement;
@@ -128,13 +129,8 @@ const faq: FaqItem[] = [
   const emptyBody = document.getElementById("slangEmptyBody")!;
 
   // Announce the result count once typing pauses, not on every keystroke.
-  let announceTimer: number | undefined;
-  function announce(n: number) {
-    clearTimeout(announceTimer);
-    announceTimer = window.setTimeout(() => {
-      statusEl.textContent = n ? `${n}語見つかりました` : "見つかりませんでした";
-    }, 500);
-  }
+  const say = createAnnouncer(statusEl);
+  const announce = (n: number) => say(n ? `${n}語見つかりました` : "見つかりませんでした");
 
   function apply(e?: Event) {
     const q = fold(input.value);

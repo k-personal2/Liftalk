@@ -28,13 +28,14 @@ import { PHRASES } from "../data/phrases";
 
 <script>
   import { searchPhrases, searchUrl } from "../lib/phrases";
+  import { createAnnouncer } from "../scripts/announce";
 
   const input = document.querySelector<HTMLInputElement>("#q")!;
   const form = input.form!;
   const qEl = document.getElementById("resultQ")!;
   const nEl = document.getElementById("resultN")!;
   const empty = document.getElementById("empty")!;
-  const status = document.getElementById("resultStatus")!;
+  const announce = createAnnouncer(document.getElementById("resultStatus")!);
   const cards = document.querySelectorAll<HTMLElement>("#results .card");
 
   function show(q: string) {
@@ -44,11 +45,6 @@ import { PHRASES } from "../data/phrases";
     nEl.textContent = `${ids.size} ${ids.size === 1 ? "phrase" : "phrases"}`;
     empty.hidden = ids.size > 0;
     document.title = `「${q}」の検索結果 | Liftalk`;
-  }
-  let announceTimer: number | undefined;
-  function announce(q: string, n: number) {
-    clearTimeout(announceTimer);
-    announceTimer = window.setTimeout(() => (status.textContent = `「${q}」${n}件`), 500);
   }
 
   const initial = new URLSearchParams(location.search).get("q")?.trim() ?? "";
@@ -65,7 +61,7 @@ import { PHRASES } from "../data/phrases";
       if (!q) return;
       history.replaceState(null, "", searchUrl(q));
       show(q);
-      announce(q, cards.length - document.querySelectorAll("#results .card[hidden]").length);
+      announce(`「${q}」${cards.length - document.querySelectorAll("#results .card[hidden]").length}件`);
     }, 180);
   });
   form.addEventListener("submit", (e) => {

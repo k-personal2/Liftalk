@@ -16,7 +16,7 @@ const c = getCategory(p.cat);
 ---
 <article class="card" data-id={p.id} hidden={hidden}>
   <div class="card__top">
-    <Heading class="card__en" lang="en" translate="no"><a class="card__link" href={phraseUrl(p)}>{p.en}</a></Heading>
+    <Heading class="card__en" lang="en" translate="no"><a class="card__link stretched-link" href={phraseUrl(p)}>{p.en}</a></Heading>
     {action === "speak" ? (
       <SpeakButton text={p.en} />
     ) : (

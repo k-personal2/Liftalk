@@ -45,7 +45,7 @@ const faq: FaqItem[] = [
         <li class:list={["scene-tile", { "scene-tile--soon": !ready.has(s.sceneId) }]}>
           <span class="scene-tile__no" lang="en">Scene {s.sceneId}</span>
           <h3 class="scene-tile__title">
-            {ready.has(s.sceneId) ? <a class="scene-tile__link" href={sceneUrl(s)}>{s.title}</a> : s.title}
+            {ready.has(s.sceneId) ? <a class="stretched-link" href={sceneUrl(s)}>{s.title}</a> : s.title}
           </h3>
           <p class="scene-tile__sum">{s.summary}</p>
           {!ready.has(s.sceneId) && <span class="scene-tile__soon">準備中</span>}

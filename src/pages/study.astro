@@ -35,7 +35,7 @@ const first = STUDY_POOL[0];
 <script>
   import { STUDY_POOL } from "../lib/phrases";
   import { getStudyIdx, setStudyIdx } from "../lib/favs";
-  import { audioPath } from "../lib/audio";
+  import { setSpeakText } from "../scripts/speech";
 
   const $ = (id: string) => document.getElementById(id)!;
   const answer = $("answer"), reveal = $("reveal"), next = $("next");
@@ -47,9 +47,7 @@ const first = STUDY_POOL[0];
     $("progress").textContent = `${i + 1} / ${STUDY_POOL.length}`;
     $("flashJa").textContent = p.ja;
     $("flashEn").textContent = p.en;
-    $("listen").dataset.speak = p.en;
-    // Audio files exist for every phrase or for none, so follow what the build found for the first card.
-    if ($("listen").dataset.audio) $("listen").dataset.audio = audioPath(p.en);
+    setSpeakText($("listen"), p.en);
     answer.hidden = true;
     reveal.hidden = false;
     next.hidden = true;

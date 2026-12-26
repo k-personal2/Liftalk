@@ -33,6 +33,8 @@
   --shadow-hover:0 2px 4px rgba(15,35,64,.06), 0 12px 28px rgba(15,35,64,.12);
   --sans:var(--font-archivo);
   --jp:"Zen Kaku Gothic New",system-ui,sans-serif;
+  /* Chinese: system CJK fonts with Simplified glyphs (no download; the Japanese web font would mix glyph styles). */
+  --zh:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;
   --tabbar-h:0px;
 }
 *{box-sizing:border-box}
@@ -102,7 +104,6 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .h2{margin:0;font-weight:900;font-size:20px;line-height:1.3;letter-spacing:-.01em}
 .h3{margin:40px 0 16px;font-weight:900;font-size:16px;line-height:1.4}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:48px 0 18px}
-.section-head__note{font-family:var(--jp);font-weight:600;font-size:14px;color:var(--ink-4)}
 .sub{margin:8px 0 18px;font-family:var(--jp);font-weight:500;font-size:14px;line-height:1.6;color:var(--ink-4)}
 .explore{margin-top:56px}
 
@@ -155,10 +156,9 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   display:inline-block;padding:9px 15px;border:1px solid var(--line);border-radius:999px;
   background:var(--paper);color:var(--ink);font-weight:700;font-size:14px;line-height:1.3;
 }
-/* Hero chips sit in a sideways scroller on phones: keep them on one line there. */
-.hero .chip{white-space:nowrap}
 .chip:hover{color:var(--ink);border-color:var(--sky-mid)}
-.hero .chip{border-color:transparent;background:rgba(255,255,255,.94)}
+/* Hero chips sit in a sideways scroller on phones: keep them on one line there. */
+.hero .chip{white-space:nowrap;border-color:transparent;background:rgba(255,255,255,.94)}
 .hero .chip:hover{background:#fff;box-shadow:0 0 0 2px #fff}
 
 /* .hscroll: a sideways chip row that shows it scrolls. The element sets its own overflow-x (it may only scroll on phones).
@@ -201,16 +201,14 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .ticket-wrap{position:relative;margin-top:-118px;filter:drop-shadow(0 16px 26px rgba(8,30,70,.22))}
 .ticket{
   --stub:150px; --notch:11px;
+  /* The ticket's cut-outs: two notches where the stub tears off, and the punch hole in the stub.
+     Only their positions change on phones (see the SP section), so the mask itself is written once. */
+  --notch-a:var(--stub) 0; --notch-b:var(--stub) 100%; --hole:7px at calc(var(--stub) / 2) 22px;
   display:grid;grid-template-columns:var(--stub) 1fr;background:var(--paper);border-radius:18px;overflow:hidden;
-  -webkit-mask:
-    radial-gradient(circle var(--notch) at var(--stub) 0,#0000 98%,#000),
-    radial-gradient(circle var(--notch) at var(--stub) 100%,#0000 98%,#000),
-    radial-gradient(circle 7px at calc(var(--stub) / 2) 22px,#0000 98%,#000);
-  -webkit-mask-composite:source-in,source-in;
   mask:
-    radial-gradient(circle var(--notch) at var(--stub) 0,#0000 98%,#000),
-    radial-gradient(circle var(--notch) at var(--stub) 100%,#0000 98%,#000),
-    radial-gradient(circle 7px at calc(var(--stub) / 2) 22px,#0000 98%,#000);
+    radial-gradient(circle var(--notch) at var(--notch-a),#0000 98%,#000),
+    radial-gradient(circle var(--notch) at var(--notch-b),#0000 98%,#000),
+    radial-gradient(circle var(--hole),#0000 98%,#000);
   mask-composite:intersect;
 }
 .ticket__stub{
@@ -237,19 +235,23 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .btn-listen-sm svg{width:20px;height:20px}
 .btn-listen-sm:hover{background:var(--orange-btn-hover)}
 
+/* ---------- clickable panels ---------- */
+/* .stretched-link: the panel's title link covers the whole panel (::after), so the panel is one big tap target
+   while buttons inside it stay separately tappable above it. The panel (position:relative) shows the focus ring. */
+.stretched-link,.stretched-link:hover{color:inherit;outline:none}
+.stretched-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+:is(.card,.row,.scene-tile):has(.stretched-link:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.card .favbtn,.card .iconbtn,.row .iconbtn,.row .favbtn{position:relative;z-index:1}
+/* Panels that lift on hover. */
+.card,.cattile,.row--lg,.scene-tile{transition:border-color .15s,box-shadow .15s}
+:is(.card,.cattile,.row--lg,.scene-tile:has(.stretched-link)):hover{box-shadow:var(--shadow-hover);border-color:var(--sky-mid)}
+
 /* ---------- cards ---------- */
 .card{
   position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--paper);
   border:1px solid var(--line);border-radius:var(--r-lg);cursor:pointer;
-  text-align:left;width:100%;transition:border-color .15s,box-shadow .15s;
+  text-align:left;width:100%;
 }
-.card:hover{box-shadow:var(--shadow-hover);border-color:var(--sky-mid)}
-/* Whole card/row is clickable via its title link; buttons sit above it. */
-.card__link,.row__link{color:inherit;outline:none}
-.card__link:hover,.row__link:hover{color:inherit}
-.card__link::after,.row__link::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.card:has(.card__link:focus-visible),.row:has(.row__link:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
-.card .favbtn,.card .iconbtn,.row .iconbtn{position:relative;z-index:1}
 .card__top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .card__en{margin:0;font-weight:800;font-size:21px;line-height:1.22;letter-spacing:-.015em}
 .card__ja{margin:0;font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.6;color:var(--ink-2)}
@@ -276,8 +278,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 }
 .favbtn:hover,.favbtn[aria-pressed="true"]{color:var(--orange)}
 
-.cattile{display:flex;align-items:center;gap:16px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);color:inherit;text-align:left;width:100%;transition:border-color .15s,box-shadow .15s}
-.cattile:hover{color:inherit;box-shadow:var(--shadow-hover);border-color:var(--sky-mid)}
+.cattile{display:flex;align-items:center;gap:16px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);color:inherit;text-align:left;width:100%}
+.cattile:hover{color:inherit}
 .cattile__icon{flex:none;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--ice);color:var(--blue)}
 .cattile__icon svg{width:27px;height:27px}
 .cattile__text{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -321,7 +323,6 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .note{margin-top:30px;padding:22px 24px;background:var(--paper);border:1px solid var(--line-soft);border-left:4px solid var(--sky-mid);border-radius:6px}
 .note__label{margin:0 0 8px;font-family:var(--jp);font-weight:700;font-size:14px;color:var(--ink-3)}
 .note__body{margin:0;font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.8;color:var(--ink-2)}
-/* Chinese: system CJK fonts with Simplified glyphs (no download; the Japanese web font would mix glyph styles). */
 .zh{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg)}
 .zh__summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 20px;cursor:pointer;list-style:none}
 .zh__summary::-webkit-details-marker{display:none}
@@ -329,9 +330,9 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .zh[open] .zh__summary::after{transform:translateY(2px) rotate(-135deg)}
 .zh__summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:var(--r-lg)}
 .zh__label{margin:0;font-family:var(--jp);font-weight:700;font-size:16px;line-height:1.4}
-.zh__label-sub{margin-left:8px;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-weight:600;font-size:13px;color:var(--ink-4)}
+.zh__label-sub{margin-left:8px;font-family:var(--zh);font-weight:600;font-size:13px;color:var(--ink-4)}
 .zh__body{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 20px 18px}
-.zh__text{margin:0;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;font-weight:600;font-size:24px;line-height:2.1;color:var(--ink)}
+.zh__text{margin:0;font-family:var(--zh);font-weight:600;font-size:24px;line-height:2.1;color:var(--ink)}
 .zh__text rt{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:0;color:var(--ink-3)}
 
 .list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
@@ -341,10 +342,12 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .row__en{font-weight:800;font-size:17px;line-height:1.25}
 .row__ja{font-family:var(--jp);font-weight:500;font-size:15px;line-height:1.5;color:var(--ink-3)}
 /* A sentence of explanation under a row's title (category lists, similar phrases). */
+/* "More →" links under a section: text plus a chevron, a full 44px tap target. */
+.more-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-family:var(--jp);font-weight:700;font-size:16px}
+.more-link svg{width:16px;height:16px}
 .row__note{font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.75;color:var(--ink-3)}
 .row > svg{width:17px;height:17px;flex:none;color:var(--muted-icon)}
-.row--lg{padding:20px 22px;border-radius:var(--r-md);transition:border-color .15s,box-shadow .15s}
-.row--lg:hover{box-shadow:var(--shadow-hover)}
+.row--lg{padding:20px 22px;border-radius:var(--r-md)}
 .row--lg .row__en{font-size:20px;letter-spacing:-.015em}
 .row--lg .row__ja{font-size:16px}
 
@@ -406,18 +409,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   .hero .chips{flex-wrap:nowrap;overflow-x:auto;margin:10px -20px 0;padding:6px 20px}
   .section-head{margin:40px 0 16px}
   .ticket-wrap{margin-top:-104px}
-  .ticket{--stub:0px;grid-template-columns:1fr;
-    -webkit-mask:
-      radial-gradient(circle var(--notch) at 0 62px,#0000 98%,#000),
-      radial-gradient(circle var(--notch) at 100% 62px,#0000 98%,#000),
-      radial-gradient(circle 6px at 24px 31px,#0000 98%,#000);
-    -webkit-mask-composite:source-in,source-in;
-    mask:
-      radial-gradient(circle var(--notch) at 0 62px,#0000 98%,#000),
-      radial-gradient(circle var(--notch) at 100% 62px,#0000 98%,#000),
-      radial-gradient(circle 6px at 24px 31px,#0000 98%,#000);
-    mask-composite:intersect;
-  }
+  /* Stub on top: the notches move to the left and right edges, level with the stub's 62px bottom edge. */
+  .ticket{--stub:0px;--notch-a:0 62px;--notch-b:100% 62px;--hole:6px at 24px 31px;grid-template-columns:1fr}
   /* min-height, not height: the notches in .ticket's mask sit at 62px, so the stub must not get shorter than that. */
   .ticket__stub{flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;min-height:62px;padding:0 20px 0 46px}
   .ticket__date{font-size:26px}

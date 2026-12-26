@@ -85,8 +85,7 @@ html:has(.slang-filter){scroll-padding-top:calc(160px + env(safe-area-inset-top)
 /* ---------- card → term page links ---------- */
 .slang__term-link,.slang__term-link:hover{color:inherit}
 .slang__term-link:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.slang__detail{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;min-height:44px;font-family:var(--jp);font-weight:700;font-size:16px}
-.slang__detail svg{width:16px;height:16px}
+.slang__detail{align-self:flex-start}
 
 /* ---------- term page (/slang/<id>/) ---------- */
 .slang-page__title{margin:0;font-weight:900;font-size:clamp(34px,7vw,56px);line-height:1.05;letter-spacing:-.02em;overflow-wrap:anywhere}
@@ -98,6 +97,5 @@ html:has(.slang-filter){scroll-padding-top:calc(160px + env(safe-area-inset-top)
 .slang-page__h2{margin:0 0 12px;font-family:var(--jp);font-weight:700;font-size:18px;line-height:1.45}
 .slang-page__meaning{margin:0 0 10px;font-family:var(--jp);font-weight:700;font-size:20px;line-height:1.6}
 .slang-page__row-title{font-family:var(--jp);font-weight:700;font-size:16px;line-height:1.4}
-.slang-page__all{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:14px;font-family:var(--jp);font-weight:700;font-size:16px}
-.slang-page__all svg{width:16px;height:16px}
+.slang-page__all{margin-top:14px}
 .slang-areas{margin-top:12px}
