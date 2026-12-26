@@ -31,7 +31,7 @@ npm run deploy   # Cloudflare にデプロイ（要 `npx wrangler login`）
 | `src/layouts/Layout.astro` | PCサイドバー / SP下タブ / meta / フォント |
 | `src/components/` | PhraseCard, CategoryTile, SearchBar, Nav, Icon など |
 | `src/pages/` | `/`, `/phrase/[id]/`, `/category/[id]/`, `/search/?q=`, `/slang/?q=&cat=`, `/study/`, `/saved/`（旧 `/glossary/` は `public/_redirects` で `/slang/` へ 301） |
-| `src/scripts/app.ts` | 全ページ共通 JS（読み上げ・保存・戻る・トースト） |
+| `src/scripts/` | 全ページ共通 JS。`app.ts`（入口：クリックの振り分け・戻る）、`speech.ts`（読み上げ）、`favs-ui.ts`（☆の保存と表示）、`toast.ts`、`announce.ts`（絞り込み件数の読み上げ） |
 | `src/styles/global.css` | デザイントークン（`:root`）＋全スタイル。860px以下でSPレイアウト |
 | `build/` | 元のバニラJSプロトタイプ（参照用） |
 

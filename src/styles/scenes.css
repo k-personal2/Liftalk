@@ -12,16 +12,13 @@
 
 /* ---------- list ---------- */
 .scene-list{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+/* Hover lift and the stretched title link: "clickable panels" in global.css. Tiles of scenes not out yet have no link. */
 .scene-tile{
   position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;
-  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);transition:border-color .15s,box-shadow .15s;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);
 }
-.scene-tile:has(.scene-tile__link):hover{box-shadow:var(--shadow-hover);border-color:var(--sky-mid)}
-.scene-tile:has(.scene-tile__link:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
 .scene-tile__no{font-weight:900;font-size:13px;line-height:1;letter-spacing:.02em;color:var(--orange-text)}
 .scene-tile__title{margin:0;font-family:var(--jp);font-weight:700;font-size:19px;line-height:1.45}
-.scene-tile__link,.scene-tile__link:hover{color:inherit;outline:none}
-.scene-tile__link::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .scene-tile__sum{margin:0;font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.7;color:var(--ink-3)}
 .scene-tile--soon{background:transparent;border-style:dashed}
 .scene-tile--soon .scene-tile__no{color:var(--ink-4)}
@@ -93,7 +90,6 @@
 .area-words__title{margin:0 0 10px;font-family:var(--jp);font-weight:700;font-size:17px}
 .area-words__ja{font-family:var(--jp);font-weight:700;font-size:16px;line-height:1.5;color:var(--ink-2)}
 .area-words__note{font-family:var(--jp);font-weight:500;font-size:16px;line-height:1.7;color:var(--ink-3)}
-.area-more{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:12px;font-family:var(--jp);font-weight:700;font-size:16px}
-.area-more svg{width:16px;height:16px}
+.area-more{margin-top:12px}
 /* Scene links inside the area headings: underlined so they read as links, padded to a 24px+ target. */
 .area-talk__scene a{display:inline-block;padding-block:4px;text-decoration:underline;text-underline-offset:3px}

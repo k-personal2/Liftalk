@@ -152,8 +152,8 @@ const c = getCategory(p.cat);
 <script>
   import { getCategory, levelOf, phraseUrl, todayInfo } from "../lib/phrases";
   import type { Phrase } from "../data/phrases";
-  import { paintFavs } from "../scripts/app";
-  import { audioPath } from "../lib/audio";
+  import { paintFavs } from "../scripts/favs-ui";
+  import { setSpeakText } from "../scripts/speech";
 
   // The page was built on another day: refill the ticket and "More for today" for the visitor's date.
   const ticket = document.getElementById("ticket")!;
@@ -170,11 +170,7 @@ const c = getCategory(p.cat);
     piste.textContent = l.ja;
     root.querySelector(".meta__cat")!.textContent = getCategory(p.cat).name;
     const speak = root.querySelector<HTMLElement>("[data-speak]");
-    if (speak) {
-      speak.dataset.speak = p.en;
-      // Audio files exist for every phrase or for none (npm run audio), so follow what the build found.
-      if (speak.dataset.audio) speak.dataset.audio = audioPath(p.en);
-    }
+    if (speak) setSpeakText(speak, p.en);
     const fav = root.querySelector<HTMLElement>("[data-fav]")!;
     fav.dataset.fav = String(p.id);
     fav.setAttribute("aria-label", `Save: ${p.en}`);

@@ -22,7 +22,7 @@ import { SLANG, slangUrl } from "../lib/slang";
       {SLANG.map((s) => (
         <li class="row" data-id={s.id} hidden>
           <span class="row__text">
-            <a class="row__link row__en" href={slangUrl(s)} lang="en" translate="no">{s.term}</a>
+            <a class="stretched-link row__en" href={slangUrl(s)} lang="en" translate="no">{s.term}</a>
             <span class="row__ja">{s.meaningJa}</span>
           </span>
           <button class="favbtn" type="button" data-slang-fav={s.id} aria-pressed="false" aria-label={`Save: ${s.term}`}>☆</button>
@@ -66,5 +66,5 @@ import { SLANG, slangUrl } from "../lib/slang";
 
 <style>
   .saved-sec .h3{margin-top:28px}
-  .row .favbtn{position:relative;z-index:1;margin:0}
+  .row .favbtn{margin:0}
 </style>

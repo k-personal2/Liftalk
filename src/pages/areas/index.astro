@@ -27,7 +27,7 @@ const names = AREA_PAGES.map((a) => a.name).join("・");
     {AREA_PAGES.map((a) => (
       <li class="scene-tile">
         <span class="scene-tile__no" lang="en">{a.nameEn}</span>
-        <h2 class="scene-tile__title"><a class="scene-tile__link" href={areaUrl(a)}>{a.name}で使える英語</a></h2>
+        <h2 class="scene-tile__title"><a class="stretched-link" href={areaUrl(a)}>{a.name}で使える英語</a></h2>
         <p class="scene-tile__sum">{a.intro}</p>
       </li>
     ))}

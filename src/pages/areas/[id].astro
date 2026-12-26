@@ -108,7 +108,7 @@ const top = (slot: (typeof SLOT_NAMES)[number]) => area.slots[slot][0].ja;
           </li>
         ))}
       </ul>
-      <a class="area-more" href={SLANG_PATH}>スラング辞典をすべて見る<Icon id="i-chevron" /></a>
+      <a class="more-link area-more" href={SLANG_PATH}>スラング辞典をすべて見る<Icon id="i-chevron" /></a>
     </section>
   )}
 
@@ -117,6 +117,6 @@ const top = (slot: (typeof SLOT_NAMES)[number]) => area.slots[slot][0].ja;
     <ul class="chips">
       {others.map((a) => <li><a class="chip" href={areaUrl(a)}>{a.name}</a></li>)}
     </ul>
-    <a class="area-more" href={scenesUrl}>シーン別のゴンドラ英会話を練習する<Icon id="i-chevron" /></a>
+    <a class="more-link area-more" href={scenesUrl}>シーン別のゴンドラ英会話を練習する<Icon id="i-chevron" /></a>
   </section>
 </Layout>
